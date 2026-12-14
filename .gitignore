@@ -4,3 +4,4 @@ dist/
 .netlify/
 lighthouse-reports/*.html
 .env
+*.zip
