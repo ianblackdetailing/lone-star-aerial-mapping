@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import { services } from '../../data/services';
+import { site, disclaimers } from '../../data/site';
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Services', href: '/services/' }];
+const schema = [{
+  '@type': 'ItemList',
+  itemListElement: services.map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(`/services/${s.slug}/`, site.url).toString(), name: s.name })),
+}];
+---
+<Base
+  title="Construction Drone Services in DFW | Lone Star Aerial"
+  description="Drone mapping services for DFW construction: orthomosaic maps, stockpile volumes, cut/fill, progress monitoring, plan overlays and 3D site models."
+  og="services"
+  crumbs={crumbs}
+  schema={schema}
+>
+  <PageHero crumbs={crumbs} eyebrow="Services" title="Construction drone services" intro="Every service starts with a planned flight and ends with a deliverable your team can open and use. Pick one, or put several on the same visit." />
+  <section class="container-x py-14 sm:py-20">
+    <ul class="grid gap-6 md:grid-cols-2">
+      {services.map((s) => (
+        <li>
+          <a href={`/services/${s.slug}/`} class="group flex h-full gap-5 border border-line p-6 no-underline hover:border-navy sm:p-8">
+            <Icon name={s.icon} class="h-10 w-10 shrink-0 text-orange-dark" />
+            <div>
+              <h2 class="text-3xl">{s.name}</h2>
+              <p class="mt-3 text-slate">{s.summary}</p>
+              <p class="mt-3 text-sm text-slate"><strong class="text-navy">Delivers:</strong> {s.deliverables.slice(0, 3).map((d) => d.format.split(' ')[0]).join(' · ')}</p>
+              <span class="mt-4 inline-flex items-center gap-2 font-semibold group-hover:text-orange-dark">Details<span class="sr-only"> about {s.name}</span><Icon name="arrow" class="h-5 w-5" /></span>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <div class="mt-12 grid gap-6 border-t border-line pt-10 lg:grid-cols-2">
+      <div>
+        <h2 class="text-3xl">Recurring work costs less</h2>
+        <p class="mt-3 text-slate">Put progress flights, volumes and cut/fill on a schedule and the cost per visit drops. <a href="/pricing/" class="font-semibold underline decoration-orange decoration-2">See monthly plans</a>.</p>
+      </div>
+      {!site.surveyingEnabled && <p class="self-end text-sm text-slate">{disclaimers.mappingOnly}</p>}
+    </div>
+  </section>
+</Base>

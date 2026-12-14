@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Faq from '../components/Faq.astro';
+import { faqs, faqGroups } from '../data/faq';
+import { faqSchema } from '../lib/schema';
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'FAQ', href: '/faq/' }];
+const slug = (g: string) => g.toLowerCase().replace(/[^a-z]+/g, '-').replace(/-$/, '');
+---
+<Base
+  title="Drone Mapping FAQ | Accuracy, Airspace & Files"
+  description="Answers about drone mapping accuracy, GCPs, flying near DFW Airport, file formats, Civil 3D, weather, progress frequency and drone maps vs. land surveys."
+  og="faq"
+  crumbs={crumbs}
+  schema={[faqSchema(faqs)]}
+>
+  <PageHero crumbs={crumbs} eyebrow="FAQ" title="Frequently asked questions" intro="Straight answers to the questions construction teams ask us most." />
+  <section class="container-x grid gap-12 py-14 sm:py-20 lg:grid-cols-[14rem_1fr]">
+    <nav aria-label="FAQ sections" class="lg:sticky lg:top-24 lg:self-start">
+      <ul class="flex flex-wrap gap-2 lg:flex-col">
+        {faqGroups.map((g) => <li><a href={`#${slug(g)}`} class="inline-flex min-h-11 items-center font-semibold">{g}</a></li>)}
+      </ul>
+    </nav>
+    <div class="max-w-4xl space-y-14">
+      {faqGroups.map((g) => (
+        <section aria-labelledby={slug(g)}>
+          <h2 id={slug(g)} class="text-3xl sm:text-4xl">{g}</h2>
+          <div class="mt-6"><Faq items={faqs.filter((f) => f.group === g)} /></div>
+        </section>
+      ))}
+    </div>
+  </section>
+</Base>

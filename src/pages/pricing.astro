@@ -1,0 +1,122 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import Ph from '../components/Ph.astro';
+import Faq from '../components/Faq.astro';
+import { site, disclaimers } from '../data/site';
+import { faqSchema } from '../lib/schema';
+const S = site.surveyingEnabled;
+const P = site.pricing;
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Monthly Plans & Pricing', href: '/pricing/' }];
+
+const plans = [
+  {
+    name: 'Single Site Map',
+    price: P.singleSiteMap, prefix: 'Starting at', suffix: '',
+    who: 'One-time map for pre-bid, logistics, records or marketing.',
+    items: ['Georeferenced orthomosaic (GeoTIFF)', 'KMZ for Google Earth', 'Shareable web map with measuring tools', 'FAA airspace authorization handled'],
+    href: '/services/orthomosaic-site-mapping/',
+  },
+  {
+    name: 'Volume Report',
+    price: P.volumeReport, prefix: 'Starting at', suffix: ' per measurement',
+    who: 'Stockpile or earthwork volumes from a single flight.',
+    items: ['Every pile measured, IDs and outlines', 'PDF volume report + CSV table', 'Same method every time for monthly counts', 'Accuracy (checkpoint) report'],
+    href: '/services/stockpile-volume-measurement/',
+  },
+];
+const progress = [
+  { name: 'Bi-weekly', price: P.progressBiweekly, note: 'Two visits a month. The most common plan for active commercial jobs.', featured: true },
+  { name: 'Weekly', price: P.progressWeekly, note: 'Four or so visits a month for fast-moving or high-visibility projects.' },
+];
+const faqs = [
+  { q: 'Why don’t you list hourly rates?', a: 'Because you are buying a deliverable, not our time. Prices are based on site size, the deliverables you need and the accuracy required, so you know the cost before we fly.' },
+  { q: 'What changes the price?', a: 'Site size, the number and type of deliverables, how much ground control the accuracy calls for, airspace (some sites need lower, longer flights), and how often we fly. Recurring plans cost less per visit.' },
+  { q: 'Can we add volumes or cut/fill to a progress plan?', a: 'Yes. Volumes, cut/fill comparisons and plan overlays can be added to any scheduled visit at add-on pricing, which is less than a separate trip.' },
+  { q: 'Is there a minimum term on progress plans?', a: `Yes: ${P.progressMinimumTerm}. It lets us plan the schedule and keep the per-visit price low. After that, plans continue month to month until the job is done.` },
+  { q: 'Do you charge extra for airspace authorization?', a: 'No. Checking airspace and requesting FAA authorization is part of every job.' },
+];
+---
+<Base
+  title="Drone Mapping Pricing & Monthly Plans | DFW"
+  description="Drone mapping packages for DFW construction: single site maps, volume reports and weekly or bi-weekly progress plans. Quoted by site size and deliverables."
+  og="pricing"
+  crumbs={crumbs}
+  schema={[faqSchema(faqs)]}
+>
+  <PageHero crumbs={crumbs} eyebrow="Pricing" title="Packages and monthly plans" intro="You buy deliverables, not hours. Pick a one-time package or put the job on a schedule. Recurring plans get the lowest per-visit price." />
+
+  <section class="container-x py-14 sm:py-20" aria-labelledby="progress-h">
+    <div class="max-w-3xl">
+      <p class="eyebrow text-orange-dark">Most popular</p>
+      <h2 id="progress-h" class="mt-3 text-4xl sm:text-5xl">Progress monitoring plans</h2>
+      <p class="mt-4 text-lg text-slate">Scheduled flights timed to your OAC meetings and pay apps. Every visit includes a dated orthomosaic, the same set of photo angles, and upload to your shared archive.</p>
+    </div>
+    <div class="mt-10 grid gap-6 lg:grid-cols-2">
+      {progress.map((p) => (
+        <div class:list={['tick-frame flex flex-col border p-8', p.featured ? 'border-navy bg-navy text-white' : 'border-line bg-white']}>
+          <h3 class="text-3xl">{p.name} progress</h3>
+          <p class="mt-4 font-heading text-5xl font-extrabold"><Ph v={p.price} /><span class:list={['ml-1 font-sans text-lg font-semibold', p.featured ? 'text-midgray' : 'text-slate']}>/mo</span></p>
+          <p class:list={['mt-4', p.featured ? 'text-midgray' : 'text-slate']}>{p.note}</p>
+          <ul class="mt-6 flex-1 space-y-2">
+            {['Full-site orthomosaic every visit', 'Standard oblique photo set', 'Shareable timestamped archive', 'Optional short video flyover', 'Volumes and cut/fill as add-ons'].map((i) => (
+              <li class="flex gap-2"><Icon name="check" class:list={['mt-1 h-5 w-5 shrink-0', p.featured ? 'text-orange' : 'text-orange-dark']} />{i}</li>
+            ))}
+          </ul>
+          <p class:list={['mt-6 text-sm', p.featured ? 'text-midgray' : 'text-slate']}>Minimum term: <Ph v={P.progressMinimumTerm} /></p>
+          <a href="/contact/" class:list={['btn mt-6', p.featured ? 'btn-primary' : 'btn-navy']} data-cta="quote" data-cta-location={`pricing-${p.name.toLowerCase()}`}>Start a {p.name.toLowerCase()} plan</a>
+        </div>
+      ))}
+    </div>
+    <p class="mt-6 text-slate">Need monthly instead? Monthly flights are quoted per job and line up well with pay applications and lender draws.</p>
+  </section>
+
+  <section class="grid-bg border-y border-line bg-ground py-14 sm:py-20" aria-labelledby="one-time-h">
+    <div class="container-x">
+      <h2 id="one-time-h" class="text-4xl sm:text-5xl">One-time packages</h2>
+      <div class="mt-10 grid gap-6 lg:grid-cols-3">
+        {plans.map((p) => (
+          <div class="flex flex-col border border-line bg-white p-8">
+            <h3 class="text-3xl">{p.name}</h3>
+            <p class="mt-4 text-slate">{p.prefix}</p>
+            <p class="font-heading text-4xl font-extrabold"><Ph v={p.price} /><span class="font-sans text-base font-semibold text-slate">{p.suffix}</span></p>
+            <p class="mt-4 text-slate">{p.who}</p>
+            <ul class="mt-6 flex-1 space-y-2">
+              {p.items.map((i) => <li class="flex gap-2"><Icon name="check" class="mt-1 h-5 w-5 shrink-0 text-orange-dark" />{i}</li>)}
+            </ul>
+            <a href={p.href} class="mt-6 font-semibold underline decoration-orange decoration-2">About this service</a>
+          </div>
+        ))}
+        {S ? (
+          <div class="flex flex-col border border-navy bg-white p-8">
+            <h3 class="text-3xl">Sealed Drone Topographic Survey</h3>
+            <p class="mt-4 font-heading text-4xl font-extrabold">Quoted per site</p>
+            <p class="mt-4 text-slate">RPLS-sealed topographic survey with ground control and checkpoints set by our survey team.</p>
+            <ul class="mt-6 flex-1 space-y-2">
+              {['Signed and sealed by our RPLS', 'Contours and breaklines in DWG/DXF', 'Surface as TIN / LandXML', 'Checkpoint accuracy report'].map((i) => <li class="flex gap-2"><Icon name="check" class="mt-1 h-5 w-5 shrink-0 text-orange-dark" />{i}</li>)}
+            </ul>
+            <a href="/services/drone-topographic-survey/" class="mt-6 font-semibold underline decoration-orange decoration-2">About drone topographic surveys</a>
+          </div>
+        ) : (
+          <div class="flex flex-col border border-line bg-white p-8">
+            <h3 class="text-3xl">Cut/Fill, Overlays & 3D</h3>
+            <p class="mt-4 font-heading text-4xl font-extrabold">Quoted per site</p>
+            <p class="mt-4 text-slate">Cut/fill against design, site plan overlays, as-built records and 3D models are priced from the site and the deliverables.</p>
+            <ul class="mt-6 flex-1 space-y-2">
+              {['Design-surface comparisons', 'CAD plan overlays', 'LAS/LAZ point clouds and OBJ models', 'Accuracy (checkpoint) report'].map((i) => <li class="flex gap-2"><Icon name="check" class="mt-1 h-5 w-5 shrink-0 text-orange-dark" />{i}</li>)}
+            </ul>
+            <a href="/services/" class="mt-6 font-semibold underline decoration-orange decoration-2">All services</a>
+          </div>
+        )}
+      </div>
+      <p class="mt-10 max-w-3xl border-l-4 border-orange bg-white px-5 py-4 text-lg">Every project is quoted from site size, deliverables and accuracy needs. Larger sites and recurring plans get lower per-acre pricing.</p>
+      {!S && <p class="mt-4 max-w-3xl text-sm text-slate">{disclaimers.mappingOnly}</p>}
+    </div>
+  </section>
+
+  <section class="container-x py-14 sm:py-20" aria-labelledby="pricing-faq">
+    <h2 id="pricing-faq" class="text-4xl">Pricing questions</h2>
+    <div class="mt-8 max-w-4xl"><Faq items={faqs} /></div>
+  </section>
+</Base>

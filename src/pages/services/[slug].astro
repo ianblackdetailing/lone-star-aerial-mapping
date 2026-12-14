@@ -1,0 +1,120 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import Ph from '../../components/Ph.astro';
+import Faq from '../../components/Faq.astro';
+import ImageSlot from '../../components/ImageSlot.astro';
+import { services, getService, type Service } from '../../data/services';
+import { site, priorityCities, telHref, disclaimers, isFilled } from '../../data/site';
+import { serviceSchema, faqSchema } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Service };
+const path = `/services/${s.slug}/`;
+const related = s.related.map(getService).filter(Boolean) as Service[];
+const S = site.surveyingEnabled;
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Services', href: '/services/' },
+  { name: s.name, href: path },
+];
+const schema = [
+  serviceSchema({ name: s.name, serviceType: s.serviceType, description: s.description, path }),
+  faqSchema(s.faqs),
+];
+---
+<Base title={s.title} description={s.description} og="services" crumbs={crumbs} schema={schema}>
+  <PageHero crumbs={crumbs} eyebrow="Service" title={s.h1} intro={s.intro}>
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+      <a href="/contact/" class="btn btn-primary" data-cta="quote" data-cta-location="service-hero">Get a Quote</a>
+      <a href={telHref} class="btn btn-outline-light" data-track="call-service-hero">Call <Ph v={site.phone.display} /></a>
+    </div>
+  </PageHero>
+
+  <div class="container-x grid gap-12 py-14 lg:grid-cols-[minmax(0,1fr)_20rem] lg:py-20">
+    <article class="prose-lsa">
+      <h2>What it is</h2>
+      <Fragment set:html={s.whatItIs} />
+
+      <h2>Who it’s for</h2>
+      <p>{s.whoFor.lead}</p>
+      <ul>{s.whoFor.items.map((i) => <li set:html={i} />)}</ul>
+
+      {s.sections.map((sec) => (
+        <>
+          <h2>{sec.h2}</h2>
+          <Fragment set:html={sec.body} />
+        </>
+      ))}
+
+      <h2>What you receive</h2>
+      <p>Files are delivered through a download link and a shareable web map. Tell us what software your team uses and we will match it.</p>
+      <table>
+        <thead><tr><th scope="col">Deliverable</th><th scope="col">Format</th></tr></thead>
+        <tbody>{s.deliverables.map((d) => <tr><td>{d.name}</td><td>{d.format}</td></tr>)}</tbody>
+      </table>
+
+      <h2>How accuracy is handled</h2>
+      <Fragment set:html={s.accuracy} />
+      {isFilled(site.accuracySpec) && <p><strong>Current accuracy statement:</strong> {site.accuracySpec}. Each deliverable includes its own checkpoint report.</p>}
+      {s.mappingNote && <blockquote><p class="text-base">{disclaimers.mappingOnly}</p></blockquote>}
+      {S && !s.survey && (
+        <p>Need a sealed topographic survey instead? Our RPLS signs and seals it. See <a href="/services/drone-topographic-survey/">drone topographic surveys</a>.</p>
+      )}
+
+      <h2>Typical turnaround</h2>
+      <p>Most {s.short.toLowerCase()} deliverables are ready in <Ph v={site.turnaroundDays} /> business days after the flight. Large sites, extra deliverables and weather can add time. If you have a deadline such as a pay app, OAC meeting or bid date, tell us and we will plan around it.</p>
+
+      <h2>Sample deliverable</h2>
+      <ImageSlot label={s.sampleLabel} caption={s.sampleCaption} ratio="aspect-[16/10]" class="not-prose" />
+
+      <h2>Questions about {s.short.toLowerCase()}</h2>
+      <div class="!mt-4"><Faq items={s.faqs} /></div>
+    </article>
+
+    <aside class="space-y-6 lg:sticky lg:top-24 lg:self-start" aria-label="Quote and credentials">
+      <div class="tick-frame border border-line bg-ground p-6">
+        <p class="font-heading text-2xl font-extrabold uppercase">Get a quote</p>
+        <p class="mt-2 text-slate">Send the site address, acreage and what you need. We reply with a flight plan and a firm price.</p>
+        <a href="/contact/" class="btn btn-primary mt-4 w-full hover:!border-navy hover:!bg-navy hover:!text-white" data-cta="quote" data-cta-location="service-sidebar">Get a Quote</a>
+        <a href={telHref} class="mt-3 flex min-h-11 items-center justify-center gap-2 font-semibold" data-track="call-service-sidebar"><Icon name="phone" class="h-5 w-5" /><Ph v={site.phone.display} /></a>
+      </div>
+      <div class="border border-line p-6">
+        <p class="font-heading text-xl font-bold uppercase">Credentials</p>
+        <ul class="mt-3 space-y-2 text-[0.95rem]">
+          <li class="flex gap-2"><Icon name="check" class="mt-1 h-5 w-5 shrink-0 text-orange-dark" />FAA Part 107 certified pilot</li>
+          <li class="flex gap-2"><Icon name="check" class="mt-1 h-5 w-5 shrink-0 text-orange-dark" />Texas RPLS on staff</li>
+          <li class="flex gap-2"><Icon name="check" class="mt-1 h-5 w-5 shrink-0 text-orange-dark" />Fully insured, COI on request</li>
+          <li class="flex gap-2"><Icon name="check" class="mt-1 h-5 w-5 shrink-0 text-orange-dark" />FAA airspace authorization handled</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <section class="grid-bg border-t border-line bg-ground py-14" aria-labelledby="related-h">
+    <div class="container-x">
+      <h2 id="related-h" class="text-3xl sm:text-4xl">Related services</h2>
+      <ul class="mt-8 grid gap-5 md:grid-cols-3">
+        {related.map((r) => (
+          <li>
+            <a href={`/services/${r.slug}/`} class="group flex h-full flex-col border border-line bg-white p-6 no-underline hover:border-navy">
+              <Icon name={r.icon} class="h-8 w-8 text-orange-dark" />
+              <h3 class="mt-3 text-2xl">{r.name}</h3>
+              <p class="mt-2 flex-1 text-slate">{r.summary}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <h2 class="mt-14 text-3xl sm:text-4xl">Where we fly {s.short.toLowerCase()}</h2>
+      <ul class="mt-6 flex flex-wrap gap-3">
+        {priorityCities.map((c) => (
+          <li><a href={`/drone-mapping/${c.slug}/`} class="inline-flex min-h-11 items-center border border-line bg-white px-4 font-semibold no-underline hover:border-navy">{c.name}</a></li>
+        ))}
+        <li><a href="/service-area/" class="inline-flex min-h-11 items-center px-4 font-semibold">All of DFW →</a></li>
+      </ul>
+    </div>
+  </section>
+</Base>

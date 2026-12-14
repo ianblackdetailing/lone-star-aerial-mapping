@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site, disclaimers } from '../data/site';
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Terms of Use', href: '/terms/' }];
+---
+<Base title="Terms of Use | Lone Star Aerial Mapping" description="Terms for using the Lone Star Aerial Mapping website, including the nature of website content and of mapping versus survey deliverables." crumbs={crumbs} hideCta>
+  <PageHero crumbs={crumbs} title="Terms of Use" intro="Last updated: [DATE]. [PLACEHOLDER — have this reviewed by an attorney before launch.]" />
+  <div class="container-x py-14">
+    <div class="prose-lsa">
+      <h2>Website content</h2>
+      <p>The information on this website is general information about our services. It is not engineering, surveying or legal advice for a specific project. Services, deliverables, schedules and prices are set in a written quote or agreement for each project.</p>
+      <h2>Mapping and survey deliverables</h2>
+      <p>{disclaimers.mappingOnly}</p>
+      {site.surveyingEnabled && <p>{disclaimers.firmStatement}</p>}
+      <h2>Prices and quotes</h2>
+      <p>Prices shown on this website are starting points. A project is priced only by a written quote based on site size, deliverables and accuracy requirements.</p>
+      <h2>Intellectual property</h2>
+      <p>Website text, graphics and the {site.name} name and logo belong to {site.name}. Please do not copy them without permission.</p>
+      <h2>Limitation of liability</h2>
+      <p>[PLACEHOLDER — liability terms to be written by an attorney.]</p>
+      <h2>Governing law</h2>
+      <p>These terms are governed by the laws of the State of Texas.</p>
+    </div>
+  </div>
+</Base>

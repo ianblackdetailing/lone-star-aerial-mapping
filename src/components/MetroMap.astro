@@ -1,0 +1,74 @@
+---
+/**
+ * Schematic SVG map of the DFW metroplex (no third-party embed). Positions are
+ * projected from approximate lat/lon; highways are simplified. Not to scale.
+ */
+import { cities } from '../data/cities';
+const W = 800, H = 760;
+const lon0 = -97.47, lon1 = -96.53, lat0 = 32.62, lat1 = 33.38;
+const x = (lon: number) => ((lon - lon0) / (lon1 - lon0)) * W;
+const y = (lat: number) => ((lat1 - lat) / (lat1 - lat0)) * H;
+const line = (pts: [number, number][]) => pts.map(([la, lo], i) => `${i ? 'L' : 'M'}${x(lo).toFixed(1)} ${y(la).toFixed(1)}`).join(' ');
+const roads = [
+  { name: 'I-35W', at: 2, dx: -22, dy: 0, pts: [[32.66, -97.33], [32.75, -97.33], [32.9, -97.32], [32.99, -97.31], [33.07, -97.27], [33.19, -97.13]] },
+  { name: 'I-35E', at: 4, dx: 30, dy: 4, pts: [[32.66, -96.83], [32.78, -96.8], [32.85, -96.87], [32.95, -96.93], [33.04, -96.99], [33.15, -97.07], [33.19, -97.13], [33.36, -97.15]] },
+  { name: 'I-30', at: 4, dx: 40, dy: -10, pts: [[32.74, -97.46], [32.75, -97.33], [32.76, -97.1], [32.77, -97.0], [32.78, -96.8], [32.82, -96.55]] },
+  { name: 'I-20', at: 2, dx: 60, dy: 22, pts: [[32.68, -97.46], [32.67, -97.1], [32.68, -96.8], [32.7, -96.55]] },
+  { name: 'US-75', at: 2, dx: 30, dy: 26, pts: [[32.78, -96.8], [32.92, -96.76], [33.02, -96.7], [33.1, -96.67], [33.2, -96.63], [33.37, -96.58]] },
+  { name: 'DNT', at: 1, dx: 22, dy: 0, pts: [[32.8, -96.81], [32.95, -96.82], [33.1, -96.82], [33.24, -96.8], [33.36, -96.79]] },
+  { name: 'US-380', at: 0, dx: 40, dy: -10, pts: [[33.22, -97.46], [33.22, -97.13], [33.21, -96.95], [33.23, -96.8], [33.2, -96.63], [33.2, -96.54]] },
+] as { name: string; at: number; dx: number; dy: number; pts: [number, number][] }[];
+const airports: { name: string; lat: number; lon: number; dx: number; dy?: number; anchor?: string }[] = [
+  { name: 'DFW Intl', lat: 32.8998, lon: -97.0403, dx: 0 },
+  { name: 'Love Field', lat: 32.8471, lon: -96.8518, dx: 52, dy: 5, anchor: 'start' },
+  { name: 'Alliance', lat: 32.9876, lon: -97.3188, dx: -50 },
+];
+const labelPos: Record<string, { dx: number; dy: number; anchor?: string }> = {
+  dallas: { dx: 14, dy: 22 },
+  'fort-worth': { dx: -14, dy: 26, anchor: 'end' },
+  northlake: { dx: -14, dy: -10, anchor: 'end' },
+  denton: { dx: -16, dy: -10, anchor: 'end' },
+  frisco: { dx: -14, dy: 6, anchor: 'end' },
+  mckinney: { dx: 14, dy: 26 },
+  plano: { dx: 14, dy: 6 },
+  arlington: { dx: 0, dy: 34, anchor: 'middle' },
+  irving: { dx: -14, dy: 26, anchor: 'end' },
+  prosper: { dx: 0, dy: -18, anchor: 'middle' },
+};
+---
+<figure class="tick-frame self-start border border-line bg-ground p-2">
+  <svg viewBox={`0 0 ${W} ${H}`} class="h-auto w-full" role="group" aria-labelledby="map-title map-desc">
+    <title id="map-title">Schematic map of the Dallas–Fort Worth service area</title>
+    <desc id="map-desc">Ten priority cities served by Lone Star Aerial Mapping, with major highways and the three airports that shape drone airspace. Each city links to its page.</desc>
+    <defs>
+      <pattern id="mgrid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#D8DEE7" stroke-width="1" /></pattern>
+    </defs>
+    <rect width={W} height={H} fill="url(#mgrid)" />
+    <g aria-hidden="true">
+      {airports.map((a) => (
+        <g>
+          <circle cx={x(a.lon)} cy={y(a.lat)} r="46" fill="#0E1A2B" fill-opacity="0.05" stroke="#4A5668" stroke-dasharray="4 4" />
+          <path d={`M${x(a.lon) - 7} ${y(a.lat)}h14M${x(a.lon)} ${y(a.lat) - 7}v14`} stroke="#4A5668" stroke-width="2" />
+          <text x={x(a.lon) + a.dx} y={y(a.lat) + (a.dy ?? 62)} text-anchor={a.anchor ?? "middle"} font-size="14" fill="#4A5668" font-family="Inter, sans-serif" paint-order="stroke" stroke="#F5F7FA" stroke-width="4">✈ {a.name}</text>
+        </g>
+      ))}
+      {roads.map((r) => (
+        <g>
+          <path d={line(r.pts)} fill="none" stroke="#B7C2D0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+          <text x={x(r.pts[r.at][1]) + r.dx} y={y(r.pts[r.at][0]) + r.dy} font-size="13" font-weight="600" fill="#4A5668" font-family="Inter, sans-serif" text-anchor="middle" paint-order="stroke" stroke="#F5F7FA" stroke-width="4">{r.name}</text>
+        </g>
+      ))}
+    </g>
+    {cities.map((c) => {
+      const p = labelPos[c.slug] ?? { dx: 14, dy: 6 };
+      return (
+        <a href={`/drone-mapping/${c.slug}/`} aria-label={`Drone mapping in ${c.name}`}>
+          <circle cx={x(c.lon)} cy={y(c.lat)} r="22" fill="transparent" />
+          <circle cx={x(c.lon)} cy={y(c.lat)} r="9" fill="#F28C28" stroke="#0E1A2B" stroke-width="3" />
+          <text x={x(c.lon) + p.dx} y={y(c.lat) + p.dy} text-anchor={p.anchor ?? 'start'} font-size="20" font-weight="800" fill="#0E1A2B" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" paint-order="stroke" stroke="#F5F7FA" stroke-width="5" style="text-transform:uppercase;letter-spacing:.04em">{c.name}</text>
+        </a>
+      );
+    })}
+  </svg>
+  <figcaption class="px-2 py-2 text-sm text-slate">Schematic only, not to scale. Highways simplified. We serve the whole metroplex, not just the cities shown.</figcaption>
+</figure>

@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { blogPostingSchema } from '../../lib/schema';
+import { site } from '../../data/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((p) => ({ params: { slug: p.id }, props: { post: p } }));
+}
+const { post } = Astro.props as { post: CollectionEntry<'blog'> };
+const { Content } = await render(post);
+const path = `/blog/${post.id}/`;
+const d = post.data;
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Blog', href: '/blog/' },
+  { name: d.title, href: path },
+];
+const fmt = (x: Date) => x.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const schema = [blogPostingSchema({ title: d.title, description: d.description, path, datePublished: d.pubDate, dateModified: d.updatedDate, image: d.image })];
+const others = (await getCollection('blog', ({ data }) => !data.draft)).filter((p) => p.id !== post.id);
+---
+<Base title={d.seoTitle} description={d.description} og={d.image} ogType="article" crumbs={crumbs} schema={schema}>
+  <Fragment slot="head">
+    <meta property="article:published_time" content={d.pubDate.toISOString()} />
+    {d.updatedDate && <meta property="article:modified_time" content={d.updatedDate.toISOString()} />}
+  </Fragment>
+  <PageHero crumbs={crumbs} eyebrow="Field notes" title={d.title}>
+    <p class="mt-5 text-midgray">By <a href="/about/" class="text-white underline decoration-orange">{d.author}</a>, {site.owner.role} · <time datetime={d.pubDate.toISOString().slice(0, 10)}>{fmt(d.pubDate)}</time>{d.updatedDate && <> · Updated <time datetime={d.updatedDate.toISOString().slice(0, 10)}>{fmt(d.updatedDate)}</time></>}</p>
+  </PageHero>
+  <article class="container-x py-14 sm:py-20">
+    <div class="prose-lsa text-[1.0625rem] sm:text-lg">
+      <Content />
+    </div>
+    <aside class="mt-16 max-w-3xl border-t border-line pt-8" aria-labelledby="more-h">
+      <h2 id="more-h" class="text-3xl">More guides</h2>
+      <ul class="mt-4 space-y-2">
+        {others.map((o) => <li><a href={`/blog/${o.id}/`} class="inline-block py-1.5 font-semibold underline decoration-orange decoration-2">{o.data.title}</a></li>)}
+      </ul>
+    </aside>
+  </article>
+</Base>

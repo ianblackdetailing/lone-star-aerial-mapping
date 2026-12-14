@@ -1,0 +1,17 @@
+---
+/** FAQ accordion using native <details>: keyboard accessible, no JS. Answers may contain simple HTML. */
+interface Props { items: { q: string; a: string }[]; headingLevel?: 'h2' | 'h3' }
+const { items, headingLevel = 'h3' } = Astro.props;
+const H = headingLevel;
+---
+<div class="divide-y divide-line border-y border-line">
+  {items.map((f) => (
+    <details class="group py-1">
+      <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-4 [&::-webkit-details-marker]:hidden">
+        <H class="font-sans text-lg font-semibold normal-case tracking-normal">{f.q}</H>
+        <span class="grid h-8 w-8 shrink-0 place-items-center border border-navy text-xl leading-none transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+      </summary>
+      <div class="prose-lsa pb-5 text-slate [&_a]:text-navy" set:html={f.a} />
+    </details>
+  ))}
+</div>

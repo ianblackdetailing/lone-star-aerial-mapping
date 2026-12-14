@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ImageSlot from '../components/ImageSlot.astro';
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Projects', href: '/projects/' }];
+/*
+ * HOW TO ADD A PROJECT: see README → "Adding project photos". Replace a slot
+ * below with a real image (src/assets/projects/...) and a factual caption.
+ * Only use work you did, with the client's permission. Do not invent projects.
+ */
+const slots = [
+  'Orthomosaic', 'Stockpile volume report', 'Cut/fill heat map', 'Progress series', 'Site plan overlay', '3D site model',
+];
+---
+<Base
+  title="Projects & Sample Drone Deliverables | Lone Star Aerial"
+  description="Sample drone mapping deliverables from DFW construction sites: orthomosaics, volume reports, cut/fill maps, progress series, overlays and 3D models."
+  og="projects"
+  crumbs={crumbs}
+>
+  <PageHero crumbs={crumbs} eyebrow="Sample work" title="Projects and sample deliverables" intro="Real examples of what you receive. We add projects here only with the client’s permission." />
+  <section class="container-x py-14 sm:py-20">
+    <ul class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      {slots.map((s) => (
+        <li><ImageSlot label="[ADD PROJECT]" caption={`[ADD PROJECT] ${s} — project type, city, date and what the deliverable was used for.`} /></li>
+      ))}
+    </ul>
+    <p class="mt-12 max-w-2xl text-slate">Want to see a full sample deliverable set for your type of project? <a href="/contact/" class="font-semibold text-navy underline decoration-orange decoration-2">Ask us</a> and we will send examples we are allowed to share.</p>
+  </section>
+</Base>

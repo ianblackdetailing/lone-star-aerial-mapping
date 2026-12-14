@@ -1,0 +1,257 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Ph from '../components/Ph.astro';
+import Faq from '../components/Faq.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { site, telHref, turnaroundText, priorityCities, otherAreas } from '../data/site';
+import { services } from '../data/services';
+import { industries } from '../data/industries';
+import { faqs } from '../data/faq';
+import { responsiveSources } from '../lib/hero';
+import heroImg from '../assets/hero-site-plan.png';
+
+const S = site.surveyingEnabled;
+const variantB = S && site.homeHeroVariant === 'b';
+const h1 = variantB ? 'Drone Mapping & Surveying for DFW Construction' : 'Drone Mapping for DFW Construction Sites';
+const subhead = variantB
+  ? 'FAA-certified pilots and a Texas-licensed surveyor on one team.'
+  : 'Accurate maps, stockpile volumes and progress records of your whole site, without sending a crew to walk it. One flight, one team, one point of contact.';
+
+const hero = await responsiveSources(heroImg, [480, 768, 1024, 1400], '(min-width: 1024px) 50vw, 100vw');
+
+const trust = [
+  { icon: 'drone', label: 'FAA Part 107 Certified' },
+  { icon: 'seal', label: 'Texas RPLS on Staff' },
+  { icon: 'shield', label: 'Fully Insured' },
+  { icon: 'pin', label: 'Serving all of DFW' },
+  { icon: 'clock', label: turnaroundText, ph: true },
+];
+
+const why = [
+  { t: 'Fewer site walks', d: 'See the whole site from the trailer or the office. Walk it when you need to, not to find out where things stand.' },
+  { t: 'Timestamped records', d: 'Every flight is dated and archived. Back up pay apps, settle disputes and show the owner exactly what was done and when.' },
+  { t: 'Faster volume numbers', d: 'Measure every stockpile and every cut and fill area from one flight, instead of a few rover shots and a guess.' },
+  { t: 'Safer than climbing piles', d: 'Nobody walks loose material next to running loaders. The drone does the measuring from above.' },
+];
+
+const steps = [
+  { t: 'Tell us about the site', d: 'Send the address, acreage and what you need. We confirm deliverables, schedule and a firm quote.' },
+  { t: 'We plan the flight and handle airspace', d: 'We check the airspace, get FAA authorization where needed, and plan ground control for the accuracy you need.' },
+  { t: 'We fly the site', d: 'Our FAA-certified pilot flies a planned grid. Most sites are flown in one visit, usually without stopping work.' },
+  { t: 'You get your maps, models and reports', d: `Data processed, checked and delivered with an accuracy report, typically in ${site.turnaroundDays} business days.` },
+];
+
+const homeFaqs = faqs.filter((f) => f.home);
+---
+<Base
+  title="Drone Mapping DFW for Construction | Lone Star Aerial"
+  description="Drone mapping for DFW construction: orthomosaics, stockpile volumes, cut/fill and progress monitoring. FAA Part 107 pilot and Texas RPLS on one team."
+  og="home"
+  preloadImage={{ href: hero.avif.first, srcset: hero.avif.srcset, sizes: hero.sizes, type: 'image/avif' }}
+  ctaTitle="Put your site on the map"
+>
+  <!-- HERO -->
+  <section class="relative overflow-hidden bg-navy text-white">
+    <div class="grid-bg-dark absolute inset-0" aria-hidden="true"></div>
+    <div class="container-x relative grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.05fr_1fr] lg:py-20">
+      <div>
+        <p class="eyebrow text-orange">Dallas–Fort Worth construction</p>
+        <h1 class="mt-4 text-5xl sm:text-6xl xl:text-7xl">{h1}</h1>
+        <p class="mt-6 max-w-xl text-lg text-midgray sm:text-xl">{subhead}</p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a href="/contact/" class="btn btn-primary" data-cta="quote" data-cta-location="hero">Get a Quote</a>
+          <a href={telHref} class="btn btn-outline-light" data-track="call-hero"><Icon name="phone" class="h-5 w-5" />Call <Ph v={site.phone.display} /></a>
+        </div>
+      </div>
+      <div class="tick-frame relative border border-white/15 bg-white/5 p-2">
+        <picture>
+          <source type="image/avif" srcset={hero.avif.srcset} sizes={hero.sizes} />
+          <source type="image/webp" srcset={hero.webp.srcset} sizes={hero.sizes} />
+          <img src={hero.fallback} width={hero.width} height={hero.height} alt="Illustrated site plan of a construction site showing contour lines, a building pad, two stockpiles, a detention pond and ground control targets" class="block h-auto w-full" fetchpriority="high" loading="eager" decoding="async" />
+        </picture>
+        <p class="absolute bottom-4 left-4 bg-navy/85 px-2 py-1 text-xs font-semibold uppercase tracking-wider text-midgray">Illustration</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST STRIP -->
+  <section aria-label="Credentials" class="border-b border-line bg-ground">
+    <ul class="container-x grid grid-cols-2 gap-x-4 gap-y-4 py-6 sm:grid-cols-3 lg:grid-cols-5">
+      {trust.map((t) => (
+        <li class="flex items-center gap-3 font-heading text-lg font-bold uppercase leading-tight tracking-wide">
+          <Icon name={t.icon} class="h-7 w-7 shrink-0 text-orange-dark" />
+          <span>{t.ph ? <>Data in <Ph v={site.turnaroundDays} /> business days</> : t.label}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- ONE TEAM, ONE FLIGHT -->
+  <section class="relative overflow-hidden py-16 sm:py-24" aria-labelledby="one-team">
+    <div class="absolute inset-0 bg-[url(/img/contours.svg)] bg-cover opacity-30" aria-hidden="true"></div>
+    <div class="container-x relative grid gap-12 lg:grid-cols-2 lg:items-center">
+      <div>
+        <SectionHeading eyebrow="Our difference" title="One team, one flight" id="one-team" />
+        {S ? (
+          <div class="prose-lsa mt-6 text-lg">
+            <p>Most drone companies hand you a map and tell you to find a surveyor. We don’t. Our FAA-certified pilot and our Texas Registered Professional Land Surveyor work on the same team, plan the same job and use the same flight.</p>
+            <p>That one flight produces your construction maps, volumes and progress images, <strong>and</strong> the data for a topographic survey that our RPLS signs and seals. No hand-off between companies, no second mobilization, and one point of contact from quote to delivery.</p>
+            <p>Need a sealed topographic survey? Our RPLS signs and seals it. Need fast volumes or progress maps? Those come as mapping deliverables with an accuracy report.</p>
+          </div>
+        ) : (
+          <div class="prose-lsa mt-6 text-lg">
+            <p>Most drone companies hand you a map and leave the rest to you. We work differently. Our FAA-certified pilot and a Texas Registered Professional Land Surveyor are on the same team, so every job is planned with a surveyor’s discipline: real ground control, independent checkpoints and an honest accuracy report.</p>
+            <p>You deal with one point of contact from the quote to the delivery. The people who quote the job are the people who plan it and fly it.</p>
+            <p class="text-base text-slate">Mapping, volume and progress deliverables are aerial data products, not land surveys.</p>
+          </div>
+        )}
+      </div>
+      <ol class="grid gap-4 sm:grid-cols-2">
+        {[
+          { n: '01', t: 'FAA Part 107 pilot', d: `${site.owner.name} plans and flies every job and handles FAA airspace authorization.` },
+          { n: '02', t: 'Texas RPLS', d: S ? 'Our Registered Professional Land Surveyor sets control, checks accuracy and seals survey work.' : 'A Registered Professional Land Surveyor on the team plans ground control and checks accuracy.' },
+          { n: '03', t: 'One flight', d: S ? 'Maps, volumes, progress records and survey data from the same visit.' : 'Maps, volumes and progress records from the same visit.' },
+          { n: '04', t: 'One contact', d: 'One call, one schedule, one invoice. No hand-off between companies.' },
+        ].map((c) => (
+          <li class="tick-frame border border-line bg-white p-6">
+            <span class="font-heading text-sm font-bold tracking-[0.2em] text-orange-dark">{c.n}</span>
+            <h3 class="mt-2 text-2xl">{c.t}</h3>
+            <p class="mt-2 text-slate">{c.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="grid-bg bg-ground py-16 sm:py-24" aria-labelledby="services-h">
+    <div class="container-x">
+      <SectionHeading eyebrow="Services" title="What we deliver" id="services-h" intro="Each service is built around a deliverable you can use the same day you get it, in formats your team already works with." />
+      <ul class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {services.map((s) => (
+          <li>
+            <a href={`/services/${s.slug}/`} class="group flex h-full flex-col border border-line bg-white p-6 no-underline transition-colors hover:border-navy">
+              <Icon name={s.icon} class="h-9 w-9 text-orange-dark" />
+              <h3 class="mt-4 text-2xl">{s.name}</h3>
+              <p class="mt-2 flex-1 text-slate">{s.summary}</p>
+              <span class="mt-4 inline-flex items-center gap-2 font-semibold group-hover:text-orange-dark">Learn more<span class="sr-only"> about {s.name}</span><Icon name="arrow" class="h-5 w-5" /></span>
+            </a>
+          </li>
+        ))}
+        <li>
+          <a href="/pricing/" class="group flex h-full flex-col justify-between border border-navy bg-navy p-6 text-white no-underline">
+            <div>
+              <Icon name="calendar" class="h-9 w-9 text-orange" />
+              <h3 class="mt-4 text-2xl">Monthly Plans</h3>
+              <p class="mt-2 text-midgray">Scheduled flights with volumes, cut/fill and progress records at a lower per-visit cost.</p>
+            </div>
+            <span class="mt-4 inline-flex items-center gap-2 font-semibold text-orange">See plans<Icon name="arrow" class="h-5 w-5" /></span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- WHY DRONES -->
+  <section class="py-16 sm:py-24" aria-labelledby="why-h">
+    <div class="container-x grid gap-12 lg:grid-cols-[1fr_1.4fr]">
+      <SectionHeading eyebrow="Why drones" title="Why drones on your job site" id="why-h" intro="A drone does not replace your superintendent or your surveyor. It gives them a better picture of the site, more often, for less effort." />
+      <ul class="grid gap-x-8 gap-y-8 sm:grid-cols-2">
+        {why.map((w) => (
+          <li class="border-t-2 border-navy pt-5">
+            <h3 class="text-2xl">{w.t}</h3>
+            <p class="mt-2 text-slate">{w.d}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="relative overflow-hidden bg-navy py-16 text-white sm:py-24" aria-labelledby="how-h">
+    <div class="grid-bg-dark absolute inset-0" aria-hidden="true"></div>
+    <div class="container-x relative">
+      <SectionHeading eyebrow="How it works" title="Four steps from call to data" id="how-h" dark />
+      <ol class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        {steps.map((s, i) => (
+          <li class="border-l-2 border-orange pl-5">
+            <span class="font-heading text-5xl font-extrabold text-orange">{i + 1}</span>
+            <h3 class="mt-2 text-2xl">{s.t}</h3>
+            <p class="mt-2 text-midgray">{s.d}</p>
+          </li>
+        ))}
+      </ol>
+      <a href="/how-it-works/" class="btn btn-outline-light mt-10">How we plan, fly and check every job</a>
+    </div>
+  </section>
+
+  <!-- MONTHLY PLANS TEASER -->
+  <section class="py-16 sm:py-24" aria-labelledby="plans-h">
+    <div class="container-x">
+      <div class="tick-frame grid gap-10 border border-line bg-ground p-8 sm:p-12 lg:grid-cols-[1.3fr_1fr] lg:items-center">
+        <div>
+          <p class="eyebrow text-orange-dark">Monthly progress plans</p>
+          <h2 id="plans-h" class="mt-3 text-4xl sm:text-5xl">Put your site on a schedule</h2>
+          <p class="mt-4 text-lg text-slate">Most of our clients don’t call us once. They put the job on a weekly, bi-weekly or monthly flight plan, timed to their OAC meetings and pay apps. Every visit adds to a dated archive the whole team can open, and recurring flights cost less per visit than one-off trips.</p>
+          <ul class="mt-6 grid gap-2 sm:grid-cols-2">
+            {['Orthomosaic every visit', 'Same photo angles every time', 'Volumes and cut/fill add-ons', 'Shareable timestamped archive'].map((x) => (
+              <li class="flex items-center gap-2 font-semibold"><Icon name="check" class="h-5 w-5 text-orange-dark" />{x}</li>
+            ))}
+          </ul>
+        </div>
+        <div class="flex flex-col gap-3">
+          <a href="/pricing/" class="btn btn-navy">See monthly plans</a>
+          <a href="/services/construction-progress-monitoring/" class="btn btn-outline-dark">About progress monitoring</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INDUSTRIES -->
+  <section class="border-t border-line py-16 sm:py-24" aria-labelledby="ind-h">
+    <div class="container-x">
+      <SectionHeading eyebrow="Industries" title="Built for the people who build" id="ind-h" />
+      <ul class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {industries.map((i) => (
+          <li>
+            <a href={`/industries/${i.slug}/`} class="group block h-full border-t-4 border-orange bg-ground p-6 no-underline hover:bg-white hover:shadow-[0_0_0_1px_var(--color-line)]">
+              <h3 class="text-2xl">{i.name}</h3>
+              <p class="mt-2 text-slate">{i.summary}</p>
+              <span class="mt-4 inline-flex items-center gap-2 font-semibold group-hover:text-orange-dark">Read more<span class="sr-only"> about {i.name}</span><Icon name="arrow" class="h-5 w-5" /></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- SERVICE AREA -->
+  <section class="grid-bg bg-ground py-16 sm:py-24" aria-labelledby="area-h">
+    <div class="container-x grid gap-10 lg:grid-cols-[1fr_1.3fr]">
+      <div>
+        <SectionHeading eyebrow="Service area" title="All of Dallas–Fort Worth" id="area-h" intro="We come to the job site anywhere in the metroplex. Airspace authorization near DFW International, Love Field and the smaller towered airports is part of every job." />
+        <a href="/service-area/" class="btn btn-outline-dark mt-8">View the service area map</a>
+      </div>
+      <div>
+        <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          {priorityCities.map((c) => (
+            <li><a href={`/drone-mapping/${c.slug}/`} class="flex min-h-12 items-center gap-2 border border-line bg-white px-4 py-2 font-semibold no-underline hover:border-navy"><Icon name="pin" class="h-5 w-5 shrink-0 text-orange-dark" />{c.name}</a></li>
+          ))}
+        </ul>
+        <p class="mt-5 text-slate">Also serving {otherAreas.join(', ')} and the surrounding area.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ PREVIEW -->
+  <section class="py-16 sm:py-24" aria-labelledby="faq-h">
+    <div class="container-x grid gap-10 lg:grid-cols-[1fr_1.6fr]">
+      <div>
+        <SectionHeading eyebrow="FAQ" title="Straight answers" id="faq-h" />
+        <a href="/faq/" class="btn btn-outline-dark mt-8">All questions</a>
+      </div>
+      <Faq items={homeFaqs} />
+    </div>
+  </section>
+</Base>

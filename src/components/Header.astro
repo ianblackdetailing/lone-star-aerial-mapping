@@ -1,0 +1,59 @@
+---
+import { site, mainNav, telHref } from '../data/site';
+import logo from '../data/logo.json';
+import Icon from './Icon.astro';
+import Ph from './Ph.astro';
+const path = Astro.url.pathname;
+const isActive = (href: string) => path === href || (href !== '/' && path.startsWith(href));
+---
+<header class="sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/90">
+  <div class="container-x flex h-[4.5rem] items-center justify-between gap-4">
+    <a href="/" class="flex shrink-0 items-center" aria-label={`${site.name} home`}>
+      <picture>
+        <source srcset={logo.webp} type="image/webp" />
+        <img src={logo.src} width={logo.width} height={logo.height} alt={site.name} class="h-11 w-auto sm:h-12" decoding="async" />
+      </picture>
+    </a>
+    <nav aria-label="Main" class="hidden lg:block">
+      <ul class="flex items-center gap-1 xl:gap-2">
+        {mainNav.map((item) => (
+          <li>
+            <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}
+              class:list={['inline-flex min-h-11 items-center px-2.5 text-[0.95rem] font-semibold no-underline hover:text-orange-dark', isActive(item.href) && 'underline decoration-orange decoration-2 underline-offset-8']}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="flex items-center gap-2">
+      <a href={telHref} class="hidden items-center gap-2 px-2 font-semibold no-underline hover:text-orange-dark xl:inline-flex min-h-11" data-track="call-header">
+        <Icon name="phone" class="h-5 w-5" /><Ph v={site.phone.display} />
+      </a>
+      <a href="/contact/" class="btn btn-primary hidden !py-2 sm:inline-flex hover:!border-navy hover:!bg-navy hover:!text-white" data-cta="quote" data-cta-location="header">Get a Quote</a>
+      <button type="button" class="inline-flex h-11 w-11 items-center justify-center border border-navy lg:hidden" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+        <span class="sr-only" data-menu-label>Open menu</span>
+        <Icon name="menu" class="h-6 w-6" />
+      </button>
+    </div>
+  </div>
+  <nav id="mobile-menu" aria-label="Mobile" class="hidden border-t border-line bg-white lg:hidden" data-menu>
+    <ul class="container-x divide-y divide-line py-2">
+      {[...mainNav, { label: 'Projects', href: '/projects/' }, { label: 'FAQ', href: '/faq/' }, { label: 'Blog', href: '/blog/' }, { label: 'Contact', href: '/contact/' }].map((item) => (
+        <li><a href={item.href} class="flex min-h-12 items-center font-semibold no-underline" aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a></li>
+      ))}
+    </ul>
+  </nav>
+</header>
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  const label = document.querySelector<HTMLElement>('[data-menu-label]');
+  btn?.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    menu?.classList.toggle('hidden', open);
+    if (label) label.textContent = open ? 'Open menu' : 'Close menu';
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && btn?.getAttribute('aria-expanded') === 'true') { btn.click(); btn.focus(); }
+  });
+</script>

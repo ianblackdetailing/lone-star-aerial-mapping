@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ImageSlot from '../components/ImageSlot.astro';
+import Icon from '../components/Icon.astro';
+import Ph from '../components/Ph.astro';
+import { site, isFilled } from '../data/site';
+const S = site.surveyingEnabled;
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'About', href: '/about/' }];
+---
+<Base
+  title="About Lone Star Aerial Mapping | DFW Drone Team"
+  description="Meet the DFW team: Ian Black, FAA Part 107 pilot and owner, and our Texas RPLS. Local, fully insured, and the people who quote the job fly it."
+  og="about"
+  crumbs={crumbs}
+>
+  <PageHero crumbs={crumbs} eyebrow="About" title="Pilot and surveyor on one team" intro="A local Dallas–Fort Worth business built around one idea: the people who quote your job should be the people who fly it and check it." />
+
+  <section class="container-x grid gap-12 py-14 sm:py-20 lg:grid-cols-[1.3fr_1fr]">
+    <div class="prose-lsa text-lg">
+      <h2>Why we started</h2>
+      <p>Construction teams in DFW kept running into the same problem. A drone company would fly the site and hand over a map, and then someone had to find a surveyor to tie it in, check it or turn it into something an engineer could use. Two companies, two schedules, two invoices and a hand-off in the middle where things got lost.</p>
+      <p>{S
+        ? 'We put a pilot and a licensed surveyor on the same team. The same flight produces your construction maps and the data for sealed survey work, with one point of contact from quote to delivery.'
+        : 'We put a pilot and a licensed surveyor on the same team, so every mapping job is planned with real ground control and checked against the ground before it reaches you, with one point of contact from quote to delivery.'}</p>
+      <h2>How we work</h2>
+      <ul>
+        <li>The people who quote the job plan it, fly it and answer your questions.</li>
+        <li>Every controlled deliverable ships with an accuracy report. No vague claims.</li>
+        <li>We follow your site safety program and FAA rules on every flight.</li>
+        <li>We handle airspace authorization near DFW International, Love Field and the other towered airports.</li>
+        <li>Plain-spoken quotes that list exactly what you will receive.</li>
+      </ul>
+    </div>
+    <div class="space-y-6">
+      <div class="tick-frame border border-line bg-ground p-6">
+        <p class="font-heading text-xl font-bold uppercase">Credentials</p>
+        <ul class="mt-4 space-y-3">
+          <li class="flex gap-3"><Icon name="drone" class="h-6 w-6 shrink-0 text-orange-dark" /><span><strong>{site.owner.name}</strong>: FAA Part 107 certified remote pilot</span></li>
+          <li class="flex gap-3"><Icon name="seal" class="h-6 w-6 shrink-0 text-orange-dark" /><span><strong><Ph v={site.surveyor.name} />, RPLS</strong>: Texas Registered Professional Land Surveyor No. <Ph v={site.surveyor.rplsNumber} /></span></li>
+          <li class="flex gap-3"><Icon name="shield" class="h-6 w-6 shrink-0 text-orange-dark" /><span><strong>Fully insured.</strong> Certificate of insurance on request. Coverage: <Ph v={site.insurance.coverage} /></span></li>
+          {S && <li class="flex gap-3"><Icon name="doc" class="h-6 w-6 shrink-0 text-orange-dark" /><span><strong>TBPELS Surveying Firm Registration No. <Ph v={site.surveyor.firmRegistrationNumber} /></strong></span></li>}
+        </ul>
+        <p class="mt-5 text-sm text-slate">
+          <a href={site.tbpelsLookupUrl} class="font-semibold text-navy underline decoration-orange decoration-2" rel="noopener" target="_blank">Verify our RPLS license on the TBPELS website<span class="sr-only"> (opens in a new tab)</span></a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid-bg border-t border-line bg-ground py-14 sm:py-20" aria-labelledby="team-h">
+    <div class="container-x">
+      <h2 id="team-h" class="text-4xl sm:text-5xl">The team</h2>
+      <div class="mt-10 grid gap-10 md:grid-cols-2">
+        <article id="ian-black" class="border border-line bg-white p-6">
+          <ImageSlot label="[ADD PHOTO: Ian Black]" ratio="aspect-[4/3]" />
+          <h3 class="mt-6 text-3xl">{site.owner.name}</h3>
+          <p class="font-semibold text-orange-dark">Owner · FAA Part 107 Remote Pilot</p>
+          <p class="mt-3 text-slate">Ian runs the company, plans and flies the jobs, and is the person you talk to from the first call to the final deliverable. He handles FAA airspace authorization, site coordination and flight safety on every project. [ADD A SHORT BIO: background, years flying, construction experience.]</p>
+        </article>
+        <article id="rpls" class="border border-line bg-white p-6">
+          <ImageSlot label="[ADD PHOTO: RPLS]" ratio="aspect-[4/3]" />
+          <h3 class="mt-6 text-3xl"><Ph v={site.surveyor.name} />, RPLS</h3>
+          <p class="font-semibold text-orange-dark">Texas Registered Professional Land Surveyor No. <Ph v={site.surveyor.rplsNumber} /></p>
+          <p class="mt-3 text-slate">{S
+            ? 'Our RPLS plans ground control, reviews accuracy against independent checkpoints, and signs and seals survey deliverables. Surveying services are performed under their responsible charge.'
+            : 'Our RPLS helps plan ground control and reviews accuracy against independent checkpoints, so every mapping deliverable is held to a surveyor’s standard.'} [ADD A SHORT BIO.]</p>
+        </article>
+      </div>
+      {!isFilled(site.surveyor.name) && <p class="mt-6 text-sm text-slate">Placeholders in brackets are filled in by the owner before launch.</p>}
+    </div>
+  </section>
+</Base>

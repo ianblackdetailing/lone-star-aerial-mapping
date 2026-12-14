@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import Faq from '../../components/Faq.astro';
+import { industries, type Industry } from '../../data/industries';
+import { getService, type Service } from '../../data/services';
+import { faqSchema } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return industries.map((i) => ({ params: { slug: i.slug }, props: { ind: i } }));
+}
+const { ind } = Astro.props as { ind: Industry };
+const path = `/industries/${ind.slug}/`;
+const svc = ind.services.map(getService).filter(Boolean) as Service[];
+const others = industries.filter((i) => i.slug !== ind.slug);
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Industries', href: '/industries/' },
+  { name: ind.name, href: path },
+];
+---
+<Base title={ind.title} description={ind.description} og="industries" crumbs={crumbs} schema={[faqSchema(ind.faqs)]}>
+  <PageHero crumbs={crumbs} eyebrow="Industries" title={ind.h1} intro={ind.intro} />
+  <div class="container-x grid gap-12 py-14 lg:grid-cols-[minmax(0,1fr)_20rem] lg:py-20">
+    <article class="prose-lsa">
+      {ind.sections.map((sec) => (<><h2>{sec.h2}</h2><Fragment set:html={sec.body} /></>))}
+      <h2>Common questions</h2>
+      <div class="!mt-4"><Faq items={ind.faqs} /></div>
+    </article>
+    <aside class="space-y-6 lg:sticky lg:top-24 lg:self-start" aria-label="Related services">
+      <div class="border border-line p-6">
+        <p class="font-heading text-xl font-bold uppercase">Most-used services</p>
+        <ul class="mt-3 divide-y divide-line">
+          {svc.map((s) => (
+            <li><a href={`/services/${s.slug}/`} class="flex min-h-12 items-center gap-3 font-semibold no-underline hover:text-orange-dark"><Icon name={s.icon} class="h-5 w-5 text-orange-dark" />{s.name}</a></li>
+          ))}
+        </ul>
+      </div>
+      <div class="tick-frame border border-line bg-ground p-6">
+        <p class="font-heading text-2xl font-extrabold uppercase">Tell us about the job</p>
+        <a href="/contact/" class="btn btn-primary mt-4 w-full hover:!border-navy hover:!bg-navy hover:!text-white" data-cta="quote" data-cta-location="industry-sidebar">Get a Quote</a>
+      </div>
+    </aside>
+  </div>
+  <section class="border-t border-line bg-ground py-12" aria-labelledby="other-ind">
+    <div class="container-x">
+      <h2 id="other-ind" class="text-3xl">Other industries we serve</h2>
+      <ul class="mt-6 flex flex-wrap gap-3">
+        {others.map((o) => <li><a href={`/industries/${o.slug}/`} class="inline-flex min-h-11 items-center border border-line bg-white px-4 font-semibold no-underline hover:border-navy">{o.name}</a></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>

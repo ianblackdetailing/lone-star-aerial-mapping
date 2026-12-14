@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Ph from '../components/Ph.astro';
+import { site, isFilled } from '../data/site';
+const S = site.surveyingEnabled;
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'How It Works', href: '/how-it-works/' }];
+const equipmentKnown = isFilled(site.equipment.drone) && isFilled(site.equipment.software);
+const steps = [
+  {
+    t: 'Planning',
+    b: `<p>It starts with a short conversation: where the site is, how big it is, what you need to get out of it and when. From that we decide the deliverables, the level of accuracy, whether ground control is needed, and how often to fly if it is a recurring job. You get a written quote that lists exactly what you will receive.</p>
+<p>We also look at the site itself: access, launch and landing areas, obstacles such as cranes, power lines and tall buildings, and anything else that affects the flight. If you have a site plan or design surface, send it now; it helps us plan.</p>`,
+  },
+  {
+    t: 'Airspace',
+    b: `<p>Much of DFW sits under controlled airspace around DFW International, Dallas Love Field and several smaller towered airports. Before every job we check the site on the FAA's airspace maps. Where authorization is needed, we request it through LAANC, which often comes back quickly, or through the FAA DroneZone for sites that need a longer review. We also check for temporary flight restrictions on the day of the flight.</p>
+<p>Some sites close to runways are limited to lower altitudes. That usually just means a longer flight with more photos. We tell you before quoting if a site has limits that affect the job.</p>`,
+  },
+  {
+    t: 'Ground control',
+    b: `<p>When the job calls for it (volumes, cut/fill, design overlays, measurements that matter), we set ground control points: marked targets placed across the site whose positions are measured precisely on the ground. We also set independent checkpoints that are not used in processing, so we can test the results afterward.</p>
+<p>For visual maps, logistics and marketing imagery, the drone's own positioning is often enough, and we skip the extra setup and cost.</p>`,
+  },
+  {
+    t: 'Flight',
+    b: `<p>On site, our FAA Part 107 certified pilot checks in with your superintendent, follows your site safety rules, and flies a pre-planned automated grid. The drone takes hundreds of overlapping photos so every part of the site is captured several times. For 3D work, we add angled passes and orbits around structures. Most sites are flown in one visit, usually without stopping work.</p>
+<p>We do not fly in rain, high wind, low clouds or poor visibility. If weather cancels a flight, we move to the next safe window and let you know right away.</p>`,
+  },
+  {
+    t: 'Processing',
+    b: `<p>Back at the office, the photos are processed into an orthomosaic, a 3D surface, an elevation model and any other products on the order: volumes, cut/fill comparisons, contours, plan overlays or point clouds. Everything is put in the coordinate system you need, Texas State Plane North Central Zone in US survey feet by default.</p>`,
+  },
+  {
+    t: 'Accuracy reporting',
+    b: `<p>Every controlled deliverable is checked against the independent checkpoints we measured on the ground, and the results go in an accuracy (checkpoint) report delivered with your files. That report shows how well the map matched the ground, in plain numbers. If something does not meet the agreed target, we fix it before it reaches you.</p>`,
+  },
+  {
+    t: 'Delivery',
+    b: `<p>You get a download link with your files, a shareable web map that opens in any browser, and any PDF reports. On recurring plans, each visit is added to a dated archive so the whole project team can open any past flight. Typical turnaround is <span class="ph">${site.turnaroundDays}</span> business days after the flight.</p>`,
+  },
+];
+---
+<Base
+  title="How Drone Mapping Works | Lone Star Aerial Mapping"
+  description="How we plan, authorize, fly, process and check every DFW drone mapping job: airspace (LAANC), ground control, checkpoints and accuracy reports."
+  og="how-it-works"
+  crumbs={crumbs}
+>
+  <PageHero crumbs={crumbs} eyebrow="How it works" title="From flight plan to deliverables" intro="The same process on every job, so you know what to expect, what you will receive and how accurate it is." />
+  <section class="container-x py-14 sm:py-20">
+    <ol class="relative space-y-12 border-l-2 border-line pl-8 sm:pl-12">
+      {steps.map((s, i) => (
+        <li class="relative">
+          <span class="absolute -left-[3.05rem] top-0 grid h-10 w-10 place-items-center bg-orange font-heading text-xl font-extrabold text-navy sm:-left-[4.05rem]" aria-hidden="true">{i + 1}</span>
+          <h2 class="text-3xl sm:text-4xl">{s.t}</h2>
+          <div class="prose-lsa mt-4" set:html={s.b} />
+        </li>
+      ))}
+    </ol>
+    <div class="mt-16 grid gap-6 border-t border-line pt-10 lg:grid-cols-2">
+      <div>
+        <h2 class="text-3xl">Who does the work</h2>
+        <p class="mt-3 text-slate">{site.owner.name}, our FAA Part 107 certified remote pilot, plans and flies the job. {S ? <>Our Texas RPLS, <Ph v={site.surveyor.name} />, sets control, reviews accuracy and signs and seals survey deliverables.</> : <>A Texas Registered Professional Land Surveyor on our team, <Ph v={site.surveyor.name} />, helps plan control and review accuracy.</>} The people who quote the job are the people who fly it.</p>
+      </div>
+      {equipmentKnown && (
+        <div>
+          <h2 class="text-3xl">Equipment and software</h2>
+          <p class="mt-3 text-slate">We fly the {site.equipment.drone} and process data in {site.equipment.software}.</p>
+        </div>
+      )}
+    </div>
+  </section>
+</Base>

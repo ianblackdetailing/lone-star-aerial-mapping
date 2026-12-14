@@ -1,0 +1,7 @@
+---
+/** Renders a site.ts value; if it is still a [PLACEHOLDER] it is highlighted so the owner can find it. */
+import { isPlaceholder } from '../data/site';
+interface Props { v: string }
+const { v } = Astro.props;
+---
+{isPlaceholder(v) ? <span class="ph" data-placeholder>{v}</span> : v}

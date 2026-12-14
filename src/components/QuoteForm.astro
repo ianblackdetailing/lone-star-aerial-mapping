@@ -1,0 +1,200 @@
+---
+import { site } from '../data/site';
+import { serviceOptions } from '../data/services';
+import { projectTypes, frequencies, HONEYPOT } from '../lib/quote';
+const input = 'mt-1.5 block w-full min-h-12 border border-slate bg-white px-3.5 py-2.5 text-base text-navy placeholder:text-slate/80 focus:border-navy aria-[invalid=true]:border-[#B42318] aria-[invalid=true]:bg-[#FEF3F2]';
+const label = 'block font-semibold';
+const err = 'mt-1.5 text-sm font-semibold text-[#B42318]';
+const opt = '<span class="font-normal text-slate">(optional)</span>';
+---
+<form
+  id="quote-form"
+  class="space-y-6"
+  method="post"
+  action={site.form.action}
+  novalidate
+  data-services={JSON.stringify(serviceOptions)}
+>
+  <div id="form-summary" class="hidden border-l-4 border-[#B42318] bg-[#FEF3F2] p-4" role="alert" tabindex="-1"></div>
+
+  <div class="grid gap-6 sm:grid-cols-2">
+    <div>
+      <label for="f-name" class={label}>Name</label>
+      <input id="f-name" name="name" type="text" autocomplete="name" required class={input} aria-describedby="e-name" />
+      <p id="e-name" class={err} data-error-for="name"></p>
+    </div>
+    <div>
+      <label for="f-company" class={label}>Company <Fragment set:html={opt} /></label>
+      <input id="f-company" name="company" type="text" autocomplete="organization" class={input} aria-describedby="e-company" />
+      <p id="e-company" class={err} data-error-for="company"></p>
+    </div>
+    <div>
+      <label for="f-email" class={label}>Email</label>
+      <input id="f-email" name="email" type="email" autocomplete="email" required class={input} aria-describedby="e-email" />
+      <p id="e-email" class={err} data-error-for="email"></p>
+    </div>
+    <div>
+      <label for="f-phone" class={label}>Phone</label>
+      <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required class={input} aria-describedby="e-phone" />
+      <p id="e-phone" class={err} data-error-for="phone"></p>
+    </div>
+    <div>
+      <label for="f-location" class={label}>Project address or city</label>
+      <input id="f-location" name="location" type="text" required class={input} aria-describedby="e-location" placeholder="e.g. 1234 Main St, Frisco" />
+      <p id="e-location" class={err} data-error-for="location"></p>
+    </div>
+    <div>
+      <label for="f-acreage" class={label}>Approximate acreage <Fragment set:html={opt} /></label>
+      <input id="f-acreage" name="acreage" type="text" inputmode="decimal" class={input} aria-describedby="e-acreage" placeholder="e.g. 25" />
+      <p id="e-acreage" class={err} data-error-for="acreage"></p>
+    </div>
+    <div>
+      <label for="f-type" class={label}>Project type</label>
+      <select id="f-type" name="projectType" required class={input} aria-describedby="e-projectType">
+        <option value="">Choose one</option>
+        {projectTypes.map((t) => <option value={t}>{t}</option>)}
+      </select>
+      <p id="e-projectType" class={err} data-error-for="projectType"></p>
+    </div>
+    <div>
+      <label for="f-frequency" class={label}>One-time or recurring</label>
+      <select id="f-frequency" name="frequency" required class={input} aria-describedby="e-frequency">
+        <option value="">Choose one</option>
+        {frequencies.map((t) => <option value={t}>{t}</option>)}
+      </select>
+      <p id="e-frequency" class={err} data-error-for="frequency"></p>
+    </div>
+  </div>
+
+  <fieldset aria-describedby="e-services">
+    <legend class={label}>Services needed</legend>
+    <div class="mt-2 grid gap-x-6 sm:grid-cols-2">
+      {serviceOptions.map((s, i) => (
+        <label class="flex min-h-11 cursor-pointer items-center gap-3">
+          <input type="checkbox" name="services" value={s} id={`f-svc-${i}`} class="h-5 w-5 shrink-0 accent-[#0E1A2B]" />
+          <span>{s}</span>
+        </label>
+      ))}
+    </div>
+    <p id="e-services" class={err} data-error-for="services"></p>
+  </fieldset>
+
+  <div class="grid gap-6 sm:grid-cols-2">
+    <div>
+      <label for="f-start" class={label}>Desired start date <Fragment set:html={opt} /></label>
+      <input id="f-start" name="startDate" type="date" class={input} aria-describedby="e-startDate" />
+      <p id="e-startDate" class={err} data-error-for="startDate"></p>
+    </div>
+    <div>
+      <label for="f-plan" class={label}>Site plan link <Fragment set:html={opt} /></label>
+      <input id="f-plan" name="sitePlanLink" type="url" inputmode="url" class={input} aria-describedby="h-plan e-sitePlanLink" placeholder="https://" />
+      <p id="h-plan" class="mt-1.5 text-sm text-slate">Dropbox, Google Drive, Procore or similar share link.</p>
+      <p id="e-sitePlanLink" class={err} data-error-for="sitePlanLink"></p>
+    </div>
+  </div>
+
+  <div>
+    <label for="f-notes" class={label}>Notes <Fragment set:html={opt} /></label>
+    <textarea id="f-notes" name="notes" rows="5" class={input} aria-describedby="e-notes" placeholder="Deadlines, accuracy needs, site access, anything else we should know."></textarea>
+    <p id="e-notes" class={err} data-error-for="notes"></p>
+  </div>
+
+  <!-- Honeypot: hidden from people and screen readers; bots fill it in. -->
+  <div class="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+    <label for="f-hp">Leave this field empty</label>
+    <input id="f-hp" name={HONEYPOT} type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
+    <button type="submit" class="btn btn-primary hover:!border-navy hover:!bg-navy hover:!text-white" data-submit>Send quote request</button>
+    <p class="text-sm text-slate">We reply within one business day. No spam, no mailing list.</p>
+  </div>
+  <p id="form-status" class="text-base font-semibold" role="status" aria-live="polite"></p>
+</form>
+
+<script>
+  import { normalize, validate, isSpam, type QuoteErrors } from '../lib/quote';
+
+  const form = document.getElementById('quote-form') as HTMLFormElement | null;
+  if (form) {
+    const allowed: string[] = JSON.parse(form.dataset.services || '[]');
+    const summary = document.getElementById('form-summary') as HTMLElement;
+    const status = document.getElementById('form-status') as HTMLElement;
+    const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+
+    const read = () => {
+      const fd = new FormData(form);
+      const raw: Record<string, unknown> = Object.fromEntries(fd.entries());
+      raw.services = fd.getAll('services');
+      return normalize(raw);
+    };
+
+    const show = (errors: QuoteErrors) => {
+      form.querySelectorAll<HTMLElement>('[data-error-for]').forEach((el) => {
+        const key = el.dataset.errorFor as keyof QuoteErrors;
+        const msg = errors[key] || '';
+        el.textContent = msg;
+        const fields = form.querySelectorAll<HTMLElement>(`[name="${key}"]`);
+        fields.forEach((f) => (msg ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid')));
+      });
+    };
+
+    // Re-check a field when the user leaves it, once they have tried to submit.
+    let attempted = false;
+    form.addEventListener('focusout', () => attempted && show(validate(read(), allowed)));
+    form.addEventListener('change', () => attempted && show(validate(read(), allowed)));
+
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      attempted = true;
+      const data = read();
+      const errors = validate(data, allowed);
+      show(errors);
+      const keys = Object.keys(errors);
+      if (keys.length) {
+        summary.innerHTML = `<p class="font-semibold">Please fix ${keys.length === 1 ? 'one field' : keys.length + ' fields'} before sending:</p><ul class="mt-2 list-disc pl-5">${keys
+          .map((k) => `<li><a href="#" data-jump="${k}" class="underline">${errors[k as keyof QuoteErrors]}</a></li>`)
+          .join('')}</ul>`;
+        summary.classList.remove('hidden');
+        summary.focus();
+        return;
+      }
+      summary.classList.add('hidden');
+      if (isSpam(data)) return; // silently drop bots
+
+      submit.disabled = true;
+      status.textContent = 'Sending…';
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(data),
+        });
+        const body = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          if (body.errors) show(body.errors);
+          throw new Error(body.message || 'Request failed');
+        }
+        (window as any).lsaTrack?.('quote_submit', { frequency: data.frequency, projectType: data.projectType });
+        status.textContent = 'Thanks! Your request was sent.';
+        window.location.assign('/thank-you/');
+      } catch (err) {
+        status.textContent = 'Sorry, something went wrong sending the form. Please call or email us instead.';
+        submit.disabled = false;
+      }
+    });
+
+    // Returning from a no-JavaScript submission that failed on the server.
+    if (new URLSearchParams(location.search).get('error') === '1') {
+      summary.innerHTML = '<p class="font-semibold">Your request was not sent. Please check the form and try again, or call or email us.</p>';
+      summary.classList.remove('hidden');
+    }
+
+    summary.addEventListener('click', (e) => {
+      const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('[data-jump]');
+      if (!a) return;
+      e.preventDefault();
+      form.querySelector<HTMLElement>(`[name="${a.dataset.jump}"]`)?.focus();
+    });
+  }
+</script>

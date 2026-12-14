@@ -1,0 +1,41 @@
+---
+/**
+ * Analytics slot (off until configured in site.ts) + event tracking.
+ * Events: quote_submit (fired by the form), tel_click, mailto_click, quote_cta_click.
+ */
+import { site } from '../data/site';
+const a = site.analytics;
+const plausible = a.provider === 'plausible' && a.plausibleDomain;
+const ga4 = a.provider === 'ga4' && a.ga4Id;
+---
+{plausible && <script is:inline defer data-domain={a.plausibleDomain} src="https://plausible.io/js/script.js"></script>}
+{plausible && <script is:inline>window.plausible = window.plausible || function () { (window.plausible.q = window.plausible.q || []).push(arguments); };</script>}
+{ga4 && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${a.ga4Id}`}></script>}
+{ga4 && (
+  <script is:inline define:vars={{ id: a.ga4Id }}>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    window.gtag = gtag;
+    gtag('js', new Date());
+    gtag('config', id);
+  </script>
+)}
+<script is:inline>
+  // Lightweight event helper: works with Plausible, GA4, or nothing at all.
+  window.lsaTrack = function (name, props) {
+    props = props || {};
+    try {
+      if (typeof window.plausible === 'function') window.plausible(name, { props: props });
+      if (typeof window.gtag === 'function') window.gtag('event', name, props);
+    } catch (e) {}
+  };
+  document.addEventListener('click', function (e) {
+    var el = e.target && e.target.closest ? e.target.closest('a,button') : null;
+    if (!el) return;
+    var href = el.getAttribute('href') || '';
+    var where = el.getAttribute('data-cta-location') || el.getAttribute('data-track') || location.pathname;
+    if (href.indexOf('tel:') === 0) window.lsaTrack('tel_click', { location: where });
+    else if (href.indexOf('mailto:') === 0) window.lsaTrack('mailto_click', { location: where });
+    if (el.getAttribute('data-cta') === 'quote') window.lsaTrack('quote_cta_click', { location: where });
+  });
+</script>
