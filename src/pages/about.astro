@@ -4,7 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import ImageSlot from '../components/ImageSlot.astro';
 import Icon from '../components/Icon.astro';
 import Ph from '../components/Ph.astro';
-import { site, isFilled } from '../data/site';
+import { site, isFilled, rplsNo } from '../data/site';
 const S = site.surveyingEnabled;
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'About', href: '/about/' }];
 ---
@@ -37,7 +37,7 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'About', href: '/about/' }]
         <p class="font-heading text-xl font-bold uppercase">Credentials</p>
         <ul class="mt-4 space-y-3">
           <li class="flex gap-3"><Icon name="drone" class="h-6 w-6 shrink-0 text-orange-dark" /><span><strong>{site.owner.name}</strong>: FAA Part 107 certified remote pilot</span></li>
-          <li class="flex gap-3"><Icon name="seal" class="h-6 w-6 shrink-0 text-orange-dark" /><span><strong><Ph v={site.surveyor.name} />, RPLS</strong>: Texas Registered Professional Land Surveyor No. <Ph v={site.surveyor.rplsNumber} /></span></li>
+          <li class="flex gap-3"><Icon name="seal" class="h-6 w-6 shrink-0 text-orange-dark" /><span><strong><Ph v={site.surveyor.name} />, RPLS</strong>: Texas Registered Professional Land Surveyor{rplsNo && <> No. {rplsNo}</>}</span></li>
           <li class="flex gap-3"><Icon name="shield" class="h-6 w-6 shrink-0 text-orange-dark" /><span><strong>Fully insured.</strong> Certificate of insurance on request. Coverage: <Ph v={site.insurance.coverage} /></span></li>
           {S && <li class="flex gap-3"><Icon name="doc" class="h-6 w-6 shrink-0 text-orange-dark" /><span><strong>TBPELS Surveying Firm Registration No. <Ph v={site.surveyor.firmRegistrationNumber} /></strong></span></li>}
         </ul>
@@ -61,7 +61,7 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'About', href: '/about/' }]
         <article id="rpls" class="border border-line bg-white p-6">
           <ImageSlot label="[ADD PHOTO: RPLS]" ratio="aspect-[4/3]" />
           <h3 class="mt-6 text-3xl"><Ph v={site.surveyor.name} />, RPLS</h3>
-          <p class="font-semibold text-orange-dark">Texas Registered Professional Land Surveyor No. <Ph v={site.surveyor.rplsNumber} /></p>
+          <p class="font-semibold text-orange-dark">Texas Registered Professional Land Surveyor{rplsNo && <> No. {rplsNo}</>}</p>
           <p class="mt-3 text-slate">{S
             ? 'Our RPLS plans ground control, reviews accuracy against independent checkpoints, and signs and seals survey deliverables. Surveying services are performed under their responsible charge.'
             : 'Our RPLS helps plan ground control and reviews accuracy against independent checkpoints, so every mapping deliverable is held to a surveyor’s standard.'} [ADD A SHORT BIO.]</p>

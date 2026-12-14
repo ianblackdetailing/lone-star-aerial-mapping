@@ -96,7 +96,8 @@ export const site = {
   surveyor: {
     name: 'Michael Black',
     role: 'Texas Registered Professional Land Surveyor (RPLS)',
-    rplsNumber: '[NUMBER]',
+    /** RPLS license number. Leave '' to keep it off the website (it is still public on the TBPELS roster). */
+    rplsNumber: '',
     /** TBPELS Surveying Firm Registration No. Required before surveyingEnabled = true. */
     firmRegistrationNumber: '[FIRM NUMBER]',
   },
@@ -218,11 +219,13 @@ export const telHref = isFilled(site.phone.e164) ? `tel:${site.phone.e164}` : '/
 export const mailHref = isFilled(site.email) ? `mailto:${site.email}` : '/contact/';
 export const turnaroundText = `Data in ${site.turnaroundDays} business days`;
 export const surveyorDisplay = `${site.surveyor.name}, RPLS`;
+/** RPLS number if the owner chose to show it, otherwise ''. */
+export const rplsNo = isFilled(site.surveyor.rplsNumber) ? site.surveyor.rplsNumber : '';
 
 export const disclaimers = {
   mappingOnly:
     'Mapping, volume and progress deliverables are aerial data products, not land surveys, unless issued as a signed and sealed survey by our Registered Professional Land Surveyor.',
-  firmStatement: `${site.name} — TBPELS Surveying Firm Registration No. ${site.surveyor.firmRegistrationNumber}. Surveying services are performed under the responsible charge of ${site.surveyor.name}, RPLS No. ${site.surveyor.rplsNumber}.`,
+  firmStatement: `${site.name} — TBPELS Surveying Firm Registration No. ${site.surveyor.firmRegistrationNumber}. Surveying services are performed under the responsible charge of ${site.surveyor.name}, RPLS${rplsNo ? ` No. ${rplsNo}` : ''}.`,
 };
 
 /** Absolute URL for a site path. */

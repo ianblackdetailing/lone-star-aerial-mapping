@@ -4,7 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import Icon from '../components/Icon.astro';
 import Ph from '../components/Ph.astro';
-import { site, telHref, mailHref, priorityCities } from '../data/site';
+import { site, telHref, mailHref, priorityCities, rplsNo } from '../data/site';
 const S = site.surveyingEnabled;
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Get a Quote', href: '/contact/' }];
 ---
@@ -37,7 +37,7 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'Get a Quote', href: '/cont
       </div>
       <div class="border border-line p-6 text-sm text-slate">
         <p><strong class="text-navy">{site.owner.name}</strong>, FAA Part 107 certified remote pilot</p>
-        <p class="mt-2"><strong class="text-navy"><Ph v={site.surveyor.name} />, RPLS</strong> No. <Ph v={site.surveyor.rplsNumber} /></p>
+        <p class="mt-2"><strong class="text-navy"><Ph v={site.surveyor.name} />, RPLS</strong>, Texas Registered Professional Land Surveyor{rplsNo && <> No. {rplsNo}</>}</p>
         {S && <p class="mt-2">TBPELS Surveying Firm Registration No. <Ph v={site.surveyor.firmRegistrationNumber} /></p>}
         <p class="mt-2">{site.insurance.summary}</p>
       </div>

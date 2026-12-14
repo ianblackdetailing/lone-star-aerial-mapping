@@ -2,7 +2,7 @@
  * Main FAQ (/faq/). Answers may contain simple HTML.
  * Survey-related answers change automatically with site.surveyingEnabled.
  */
-import { site, isFilled } from './site';
+import { site, isFilled, rplsNo } from './site';
 
 const S = site.surveyingEnabled;
 const accuracyLine = isFilled(site.accuracySpec)
@@ -37,7 +37,7 @@ export const faqs: FaqItem[] = [
     group: 'Accuracy & surveying',
     q: 'Can you provide a sealed topographic survey?',
     a: S
-      ? `Yes. Our in-house RPLS, ${site.surveyor.name} (RPLS No. ${site.surveyor.rplsNumber}), signs and seals drone topographic surveys. Our survey team sets ground control and checkpoints, and the RPLS reviews the results before sealing. See <a href="/services/drone-topographic-survey/">drone topographic surveys</a>.`
+      ? `Yes. Our in-house RPLS, ${site.surveyor.name}${rplsNo ? ` (RPLS No. ${rplsNo})` : ''}, signs and seals drone topographic surveys. Our survey team sets ground control and checkpoints, and the RPLS reviews the results before sealing. See <a href="/services/drone-topographic-survey/">drone topographic surveys</a>.`
       : `Not through this website at this time. In Texas, surveying can only be offered to the public by a firm registered with the Texas Board of Professional Engineers and Land Surveyors (TBPELS). Our services listed here are mapping and data deliverables with an accuracy report. If your project needs a sealed survey, tell us when you request a quote and we will talk through the options.`,
   },
   {

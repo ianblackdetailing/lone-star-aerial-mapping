@@ -99,7 +99,7 @@ surveyingEnabled: false,
 |---|---|---|
 | Drone Topographic Surveys page (`/services/drone-topographic-survey/`) | Not built | Built and linked everywhere |
 | Wording | Mapping only. No survey offers. | "Mapping & surveying", sealed topo offers, RPLS seals survey work |
-| Footer on every page | Mapping-only disclaimer | *"Lone Star Aerial Mapping — TBPELS Surveying Firm Registration No. … Surveying services are performed under the responsible charge of …, RPLS No. …"* |
+| Footer on every page | Mapping-only disclaimer | *"Lone Star Aerial Mapping — TBPELS Surveying Firm Registration No. … Surveying services are performed under the responsible charge of …, RPLS"* (adds "No. …" only if `rplsNumber` is filled) |
 | Firm number on About and Contact | Hidden | Shown |
 | Pricing | "Cut/Fill, Overlays & 3D" card | "Sealed Drone Topographic Survey — quoted per site" card |
 | Quote form | No topo checkbox | "Drone Topographic Surveys" checkbox |
@@ -109,7 +109,7 @@ surveyingEnabled: false,
 
 **To turn surveying on:**
 
-1. Fill in `surveyor.name`, `surveyor.rplsNumber` and `surveyor.firmRegistrationNumber`.
+1. Fill in `surveyor.firmRegistrationNumber` (`surveyor.name` is already set; `surveyor.rplsNumber` is optional). Before launch, confirm with TBPELS whether the RPLS license number must appear alongside the firm statement when surveying is offered.
 2. Set `surveyingEnabled: true`.
 3. Run `npm run build`. The checks confirm the firm statement is in every footer.
 
@@ -141,7 +141,7 @@ The stockpile, progress and other mapping pages always carry a short note: *"Map
 | 77–80 | `[PRICE]` ×4 | Single site map, volume report, bi-weekly and weekly progress plans |
 | 81 | `[MINIMUM TERM]` | Progress plan minimum term |
 | 97 | ~~`[SURVEYOR NAME]`~~ | Filled in: Michael Black |
-| 99 | `[NUMBER]` | RPLS license number |
+| 99 | `rplsNumber: ''` | Left blank on purpose so the RPLS license number is not shown. Type it in to show it on the footer, About and Contact pages. |
 | 101 | `[FIRM NUMBER]` | TBPELS Surveying Firm Registration No. Required before `surveyingEnabled = true`. |
 | 105 | `[GENERAL LIABILITY / DRONE LIABILITY / PROFESSIONAL LIABILITY]` | Insurance coverage, shown on About |
 | 108 | `tbpelsLookupUrl` **[VERIFY]** | Points to the TBPELS home page (`https://pels.texas.gov/`). The direct RPLS search page could not be confirmed from the build machine; paste the exact roster-search URL if you want a deep link. |
