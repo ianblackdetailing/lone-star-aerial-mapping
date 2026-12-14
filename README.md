@@ -140,7 +140,7 @@ The stockpile, progress and other mapping pages always carry a short note: *"Map
 | 72 | `[PROCESSING SOFTWARE]` | |
 | 77–80 | `[PRICE]` ×4 | Single site map, volume report, bi-weekly and weekly progress plans |
 | 81 | `[MINIMUM TERM]` | Progress plan minimum term |
-| 97 | `[SURVEYOR NAME]` | RPLS name: footer, About, Contact, schema |
+| 97 | ~~`[SURVEYOR NAME]`~~ | Filled in: Michael Black |
 | 99 | `[NUMBER]` | RPLS license number |
 | 101 | `[FIRM NUMBER]` | TBPELS Surveying Firm Registration No. Required before `surveyingEnabled = true`. |
 | 105 | `[GENERAL LIABILITY / DRONE LIABILITY / PROFESSIONAL LIABILITY]` | Insurance coverage, shown on About |

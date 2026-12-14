@@ -94,7 +94,7 @@ export const site = {
     credential: 'FAA Part 107 certified remote pilot',
   },
   surveyor: {
-    name: '[SURVEYOR NAME]',
+    name: 'Michael Black',
     role: 'Texas Registered Professional Land Surveyor (RPLS)',
     rplsNumber: '[NUMBER]',
     /** TBPELS Surveying Firm Registration No. Required before surveyingEnabled = true. */
