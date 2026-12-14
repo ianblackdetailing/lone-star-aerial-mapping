@@ -61,7 +61,7 @@ phone: {
   display: '(214) 555-0123',   // how it is shown on the page
   e164: '+12145550123',        // used for tap-to-call links
 },
-email: 'ian@lonestaraerialmapping.com',
+email: 'ian@lonestaraerial.com',
 ```
 
 While a value is still a placeholder:
@@ -129,7 +129,7 @@ The stockpile, progress and other mapping pages always carry a short note: *"Map
 
 | Line | Placeholder | Notes |
 |---|---|---|
-| 50 | `url: 'https://lonestaraerialmapping.com'` | **[DOMAIN]**: confirm the real domain. Used for canonical URLs, the sitemap and schema. |
+| 50 | `url: 'https://lonestaraerial.com'` | Set. Buy this domain and connect it in Netlify (section 9). Used for canonical URLs, the sitemap and schema. |
 | 57 | `[PHONE]` | Display format, e.g. `(214) 555-0123` |
 | 59 | `[PHONE_E164]` | Same number as `+12145550123` (makes tap-to-call work) |
 | 61 | `[EMAIL]` | |
@@ -242,7 +242,7 @@ In `site.ts` → `analytics`:
 
 ```ts
 provider: 'plausible',              // or 'ga4', or 'none'
-plausibleDomain: 'lonestaraerialmapping.com',
+plausibleDomain: 'lonestaraerial.com',
 ga4Id: '',                          // e.g. 'G-XXXXXXXXXX' when provider is 'ga4'
 googleSiteVerification: '',         // content="..." value from Search Console's HTML-tag method
 bingSiteVerification: '',
@@ -270,7 +270,7 @@ In Plausible, add these as custom-event goals. In GA4, mark `quote_submit` as a 
 2. In Netlify: **Add new site → Import an existing project →** pick the repo. Netlify reads `netlify.toml` (build: `npm run build`, publish: `dist`, functions: `netlify/functions`, Node 22).
 3. Add the `FORM_ENDPOINT` environment variable (section 6).
 4. Deploy, then test the quote form on the Netlify preview URL.
-5. **Connect the domain:** Netlify → Domain management → Add a domain → enter `lonestaraerialmapping.com` (or your real domain). Either point your registrar's nameservers to Netlify DNS (simplest), or add the A/CNAME records Netlify shows. HTTPS is issued automatically. Set the primary domain (with or without `www`) to match `url` in `site.ts`.
+5. **Connect the domain:** Netlify → Domain management → Add a domain → enter `lonestaraerial.com`. Either point your registrar's nameservers to Netlify DNS (simplest), or add the A/CNAME records Netlify shows. HTTPS is issued automatically. Set the primary domain (with or without `www`) to match `url` in `site.ts`.
 6. Submit `https://yourdomain/sitemap-index.xml` in Google Search Console and Bing Webmaster Tools.
 
 ### Switching hosts
