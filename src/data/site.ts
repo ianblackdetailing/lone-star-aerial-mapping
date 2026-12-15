@@ -60,9 +60,11 @@ export const site = {
   },
   email: 'ian@lonestaraerialmapping.com',
   /** Office hours shown on the Contact page. */
-  hours: '[HOURS, e.g. Mon–Fri 7:00 am – 5:00 pm]',
+  hours: 'Monday–Saturday, 9:00 am – 5:00 pm',
+  /** Same hours for Google (schema.org openingHoursSpecification). */
+  openingHours: { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '09:00', closes: '17:00' },
   /** Typical turnaround after the flight, e.g. "2–3". Used as "Data in X business days". */
-  turnaroundDays: '[X]',
+  turnaroundDays: '2–3',
   /** Accuracy statement, e.g. "±0.10 ft vertical RMSE on checkpoints". Only shown once filled. */
   accuracySpec: '[ACCURACY SPEC]',
 
@@ -97,6 +99,14 @@ export const site = {
     name: 'Ian Black',
     role: 'Owner & FAA Part 107 Remote Pilot',
     credential: 'FAA Part 107 certified remote pilot',
+    bio: 'Ian grew up around land surveying: his dad, Michael Black, owns Trinity Land Surveying. He has loved surveying and drones for as long as he can remember, and Lone Star Aerial Mapping brings the two together. Ian is a Christian, and his faith shapes how he runs the business: honest numbers, fair quotes, and treating every client and crew with respect.',
+  },
+  /** Faith statement used on the home and About pages and in the footer. */
+  faith: {
+    verse: 'Whatever you do, work at it with all your heart, as working for the Lord.',
+    verseRef: 'Colossians 3:23 (NIV)',
+    measureVerse: 'The Lord detests dishonest scales, but accurate weights find favor with him.',
+    measureRef: 'Proverbs 11:1 (NIV)',
   },
   surveyor: {
     name: 'Michael Black',
@@ -105,8 +115,14 @@ export const site = {
     rplsNumber: '',
     /** TBPELS Surveying Firm Registration No. Required before surveyingEnabled = true. */
     firmRegistrationNumber: '[FIRM NUMBER]',
+    bio: 'Michael is a Texas Registered Professional Land Surveyor and the owner of Trinity Land Surveying. He brings a surveyor’s discipline to every Lone Star job: how ground control is set, how accuracy is checked and what the numbers can and cannot be used for.',
   },
   insurance: {
+    /**
+     * Set to true once the policy is bound. While false, the site makes NO insurance claim
+     * ("Fully insured", COI on request) anywhere — saying it before the policy exists would be untrue.
+     */
+    active: false,
     summary: 'Fully insured. Certificate of insurance available on request.',
     coverage: '[GENERAL LIABILITY / DRONE LIABILITY / PROFESSIONAL LIABILITY — fill in]',
   },

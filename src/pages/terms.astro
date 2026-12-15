@@ -1,26 +1,52 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import { site, disclaimers } from '../data/site';
+import { site, disclaimers, mailHref, telHref } from '../data/site';
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Terms of Use', href: '/terms/' }];
+const updated = 'December 15, 2026';
 ---
 <Base title="Terms of Use | Lone Star Aerial Mapping" description="Terms for using the Lone Star Aerial Mapping website, including the nature of website content and of mapping versus survey deliverables." crumbs={crumbs} hideCta>
-  <PageHero crumbs={crumbs} title="Terms of Use" intro="Last updated: [DATE]. [PLACEHOLDER — have this reviewed by an attorney before launch.]" />
+  <PageHero crumbs={crumbs} title="Terms of Use" intro={`Last updated: ${updated}`} />
   <div class="container-x py-14">
     <div class="prose-lsa">
-      <h2>Website content</h2>
-      <p>The information on this website is general information about our services. It is not engineering, surveying or legal advice for a specific project. Services, deliverables, schedules and prices are set in a written quote or agreement for each project.</p>
+      <p>These terms apply to your use of the {site.name} website at {site.url.replace('https://', '')} (the “website”). By using the website, you agree to them. If you do not agree, please do not use the website.</p>
+
+      <h2>General information only</h2>
+      <p>The website describes our services in general terms. It is not engineering, surveying, legal or other professional advice for a specific project, and you should not rely on it as such. Examples, typical turnaround times and accuracy figures on the website describe common results, not a promise for any particular site.</p>
+
+      <h2>Quotes and project agreements</h2>
+      <p>Requesting a quote does not create a contract. The services, deliverables, schedule, accuracy requirements, price and other terms for each project are set only in a written quote or agreement that we both accept. If anything on the website conflicts with a signed quote or agreement, the quote or agreement controls.</p>
+
       <h2>Mapping and survey deliverables</h2>
       <p>{disclaimers.mappingOnly}</p>
       {site.surveyingEnabled && <p>{disclaimers.firmStatement}</p>}
-      <h2>Prices and quotes</h2>
-      <p>Prices shown on this website are starting points. A project is priced only by a written quote based on site size, deliverables and accuracy requirements.</p>
+
+      <h2>Flights and safety</h2>
+      <p>All flights are conducted under FAA Part 14 CFR Part 107 and any airspace authorization required for the site. We may delay, reschedule or decline a flight because of weather, airspace restrictions, site conditions or safety concerns.</p>
+
+      <h2>Use of the website</h2>
+      <p>Please use the website lawfully. Do not try to disrupt it, gain unauthorized access to it, or use the quote form to send spam or harmful content.</p>
+
       <h2>Intellectual property</h2>
-      <p>Website text, graphics and the {site.name} name and logo belong to {site.name}. Please do not copy them without permission.</p>
+      <p>The website’s text, graphics, illustrations and the {site.name} name and logo belong to {site.name}. You may view and share links to the website, but please do not copy or reuse its content or branding without our written permission.</p>
+
+      <h2>Links to other websites</h2>
+      <p>The website links to sites we do not control, such as the FAA and TBPELS. We are not responsible for their content or availability.</p>
+
+      <h2>No warranties</h2>
+      <p>We work to keep the website accurate and up to date, but it is provided “as is” and “as available”, without warranties of any kind, to the fullest extent allowed by law. We do not promise that the website will always be available or error-free.</p>
+
       <h2>Limitation of liability</h2>
-      <p>[PLACEHOLDER — liability terms to be written by an attorney.]</p>
+      <p>To the fullest extent allowed by law, {site.name} is not liable for any indirect, incidental, special or consequential damages, or for lost profits or data, arising from your use of the website or reliance on its content. Our responsibilities for project work are set out in the written quote or agreement for that project.</p>
+
       <h2>Governing law</h2>
-      <p>These terms are governed by the laws of the State of Texas.</p>
+      <p>These terms are governed by the laws of the State of Texas, without regard to its conflict-of-law rules. Any dispute about the website will be handled in the state or federal courts located in Texas.</p>
+
+      <h2>Changes</h2>
+      <p>We may update these terms from time to time. The new version takes effect when it is posted here with a new date at the top.</p>
+
+      <h2>Contact us</h2>
+      <p>Questions about these terms? Email <a href={mailHref}>{site.email}</a> or call <a href={telHref}>{site.phone.display}</a>.</p>
     </div>
   </div>
 </Base>

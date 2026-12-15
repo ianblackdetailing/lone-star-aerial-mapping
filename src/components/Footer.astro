@@ -58,7 +58,7 @@ const linkCls = 'inline-block py-1.5 text-midgray no-underline hover:text-white 
       <ul class="space-y-1">
         <li><strong class="text-white">{site.owner.name}</strong> — FAA Part 107 certified remote pilot</li>
         <li><strong class="text-white"><Ph v={site.surveyor.name} />, RPLS</strong> — Texas Registered Professional Land Surveyor{rplsNo && <> No. {rplsNo}</>}</li>
-        <li>{site.insurance.summary}</li>
+        {site.insurance.active && <li>{site.insurance.summary}</li>}
       </ul>
       <div class="space-y-2">
         {site.surveyingEnabled ? (
@@ -72,7 +72,10 @@ const linkCls = 'inline-block py-1.5 text-midgray no-underline hover:text-white 
 
   <div class="border-t border-white/10 pb-20 lg:pb-0">
     <div class="container-x flex flex-col gap-3 py-6 text-sm text-midgray sm:flex-row sm:items-center sm:justify-between">
-      <p>© {year} {site.name}. Serving the Dallas–Fort Worth metroplex.</p>
+      <div class="space-y-1">
+        <p class="italic text-white">“{site.faith.verse}” <span class="not-italic text-midgray">{site.faith.verseRef}</span></p>
+        <p>© {year} {site.name}. A Christian, family-run business serving the Dallas–Fort Worth metroplex.</p>
+      </div>
       <ul class="flex gap-5">
         <li><a href="/privacy/" class={linkCls}>Privacy</a></li>
         <li><a href="/terms/" class={linkCls}>Terms</a></li>

@@ -96,6 +96,14 @@ export function businessGraph(): Json[] {
   };
   if (isFilled(site.phone.e164)) biz.telephone = site.phone.e164;
   if (isFilled(site.email)) biz.email = site.email;
+  if (site.openingHours) {
+    biz.openingHoursSpecification = {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: site.openingHours.days,
+      opens: site.openingHours.opens,
+      closes: site.openingHours.closes,
+    };
+  }
   if (sameAs.length) biz.sameAs = sameAs;
   if (isFilled(site.address)) biz.address = site.address;
   if (site.surveyingEnabled && isFilled(site.surveyor.firmRegistrationNumber)) {

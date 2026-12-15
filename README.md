@@ -133,8 +133,8 @@ The stockpile, progress and other mapping pages always carry a short note: *"Map
 | 57 | `(817) 403-9916` | Set. Display format |
 | 59 | `+18174039916` | Set. Same number in E.164 (makes tap-to-call work) |
 | 61 | `[EMAIL]` | |
-| 63 | `[HOURS, …]` | Shown on Contact |
-| 65 | `[X]` | Turnaround in business days, e.g. `2–3`. Appears as "Data in X business days" in the trust strip, How It Works, service and city pages, and the FAQ. |
+| 63 | `Monday–Saturday, 9:00 am – 5:00 pm` | Set. Shown on Contact; `openingHours` feeds Google |
+| 65 | `2–3` | Set. Turnaround in business days, shown as "Data in 2–3 business days" |
 | 67 | `[ACCURACY SPEC]` | e.g. "±0.10 ft vertical RMSE on checkpoints". Shown only once filled. |
 | 71 | `[DRONE MODEL]` | Shown on How It Works only once both equipment values are filled |
 | 72 | `[PROCESSING SOFTWARE]` | |
@@ -154,13 +154,9 @@ The stockpile, progress and other mapping pages always carry a short note: *"Map
 | File | Placeholder |
 |---|---|
 | `src/pages/about.astro` line 56 | `[ADD PHOTO: Ian Black]` |
-| `src/pages/about.astro` line 59 | `[ADD A SHORT BIO …]` for Ian |
 | `src/pages/about.astro` line 62 | `[ADD PHOTO: RPLS]` |
-| `src/pages/about.astro` line 67 | `[ADD A SHORT BIO.]` for the RPLS |
 | `src/pages/projects.astro` line 25 | `[ADD PROJECT]` ×6 slots (see section 7) |
 | `src/data/services.ts` lines 125, 207, 285, 368, 456, 541, 618 | `[ADD SAMPLE …]`: one sample-deliverable image per service |
-| `src/pages/privacy.astro` lines 10, 18 | `[DATE]`, attorney-review note, `[FORM PROVIDER]`, `[HOST]` |
-| `src/pages/terms.astro` lines 8, 21 | `[DATE]`, attorney-review note, liability terms |
 
 To find any placeholders that are left, search the code:
 
@@ -297,7 +293,16 @@ In Plausible, add these as custom-event goals. In GA4, mark `quote_submit` as a 
 
 ---
 
-## 11. Brand notes
+## 11. Faith, insurance and bios
+
+- **Faith:** the business is presented as Christian and family-run.
+  - Home page "Our foundation" section with Proverbs 11:1, footer verse (Colossians 3:23), About page "Faith and family", and the trust strip item.
+  - Verses (NIV) live in `site.faith` in `src/data/site.ts`.
+- **Insurance:** `site.insurance.active` is `false` until the policy is bound. While false, the site makes no "Fully insured" / certificate-of-insurance claim anywhere. Set it to `true` (and fill `insurance.coverage`) once the policy is active.
+- **Bios:** `site.owner.bio` and `site.surveyor.bio`.
+- **Privacy and Terms:** written for this site (Netlify, Web3Forms, Google Workspace; no analytics). Update the `updated` date in each page when you change them. An attorney review is still a good idea.
+
+## 12. Brand notes
 
 - **Logo:** the official artwork is `brand/logo-source.jpg` (stacked lockup on white). `npm run brand` (part of every build) derives everything else from it:
   - `public/logo.png` (transparent, navy) and `public/logo-white.png` (knockout for navy grounds): the full stacked logo, used for schema.org and print/social.

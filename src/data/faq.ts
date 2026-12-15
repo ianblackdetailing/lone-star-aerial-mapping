@@ -74,8 +74,10 @@ export const faqs: FaqItem[] = [
   },
   {
     group: 'Flights & airspace',
-    q: 'Are your pilots licensed and insured?',
-    a: `Yes. ${site.owner.name} is an FAA Part 107 certified remote pilot, and the company is fully insured. A certificate of insurance is available on request.`,
+    q: site.insurance.active ? 'Are your pilots licensed and insured?' : 'Are your pilots licensed?',
+    a: site.insurance.active
+      ? `Yes. ${site.owner.name} is an FAA Part 107 certified remote pilot, and the company is fully insured. A certificate of insurance is available on request.`
+      : `Yes. ${site.owner.name} is an FAA Part 107 certified remote pilot, and we handle FAA airspace authorization for every flight that needs it.`,
   },
   // ---------------------------------------------------------------- Data & deliverables
   {
@@ -92,7 +94,7 @@ export const faqs: FaqItem[] = [
   {
     group: 'Data & deliverables',
     q: 'How fast do we get the data?',
-    a: `Our typical turnaround is <span class="ph">${site.turnaroundDays}</span> business days after the flight, depending on the size of the site and the deliverables. Rush processing is available on request.`,
+    a: `Our typical turnaround is ${site.turnaroundDays} business days after the flight, depending on the size of the site and the deliverables. Rush processing is available on request.`,
   },
   {
     group: 'Data & deliverables',

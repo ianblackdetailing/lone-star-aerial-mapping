@@ -10,7 +10,7 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'About', href: '/about/' }]
 ---
 <Base
   title="About Lone Star Aerial Mapping | DFW Drone Team"
-  description="Meet the DFW team: Ian Black, FAA Part 107 pilot and owner, and our Texas RPLS. Local, fully insured, and the people who quote the job fly it."
+  description="Meet the team behind Lone Star Aerial Mapping: Ian Black, FAA Part 107 pilot and owner, and Michael Black, Texas RPLS. Christian, family-run, DFW."
   og="about"
   crumbs={crumbs}
 >
@@ -23,6 +23,9 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'About', href: '/about/' }]
       <p>{S
         ? 'We put a pilot and a licensed surveyor on the same team. The same flight produces your construction maps and the data for sealed survey work, with one point of contact from quote to delivery.'
         : 'We put a pilot and a licensed surveyor on the same team, so every mapping job is planned with real ground control and checked against the ground before it reaches you, with one point of contact from quote to delivery.'}</p>
+      <h2>Faith and family</h2>
+      <p>Lone Star Aerial Mapping is a father-and-son, Christian business. Ian grew up around his dad’s surveying work at Trinity Land Surveying, and this company puts that surveying background together with modern drone mapping.</p>
+      <p>Our faith is the reason we care so much about doing the work right. “{site.faith.verse}” ({site.faith.verseRef}). In a business built on measurement, that means accurate numbers, honest reports and quotes you can trust.</p>
       <h2>How we work</h2>
       <ul>
         <li>The people who quote the job plan it, fly it and answer your questions.</li>
@@ -38,7 +41,7 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'About', href: '/about/' }]
         <ul class="mt-4 space-y-3">
           <li class="flex gap-3"><Icon name="drone" class="h-6 w-6 shrink-0 text-red" /><span><strong>{site.owner.name}</strong>: FAA Part 107 certified remote pilot</span></li>
           <li class="flex gap-3"><Icon name="seal" class="h-6 w-6 shrink-0 text-red" /><span><strong><Ph v={site.surveyor.name} />, RPLS</strong>: Texas Registered Professional Land Surveyor{rplsNo && <> No. {rplsNo}</>}</span></li>
-          <li class="flex gap-3"><Icon name="shield" class="h-6 w-6 shrink-0 text-red" /><span><strong>Fully insured.</strong> Certificate of insurance on request. Coverage: <Ph v={site.insurance.coverage} /></span></li>
+          {site.insurance.active && <li class="flex gap-3"><Icon name="shield" class="h-6 w-6 shrink-0 text-red" /><span><strong>Fully insured.</strong> Certificate of insurance on request. Coverage: <Ph v={site.insurance.coverage} /></span></li>}
           {S && <li class="flex gap-3"><Icon name="doc" class="h-6 w-6 shrink-0 text-red" /><span><strong>TBPELS Surveying Firm Registration No. <Ph v={site.surveyor.firmRegistrationNumber} /></strong></span></li>}
         </ul>
         <p class="mt-5 text-sm text-slate">
@@ -56,15 +59,17 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'About', href: '/about/' }]
           <ImageSlot label="[ADD PHOTO: Ian Black]" ratio="aspect-[4/3]" />
           <h3 class="mt-6 text-3xl">{site.owner.name}</h3>
           <p class="font-semibold text-red">Owner · FAA Part 107 Remote Pilot</p>
-          <p class="mt-3 text-slate">Ian runs the company, plans and flies the jobs, and is the person you talk to from the first call to the final deliverable. He handles FAA airspace authorization, site coordination and flight safety on every project. [ADD A SHORT BIO: background, years flying, construction experience.]</p>
+          <p class="mt-3 text-slate">Ian runs the company, plans and flies the jobs, and is the person you talk to from the first call to the final deliverable. He handles FAA airspace authorization, site coordination and flight safety on every project.</p>
+          <p class="mt-3 text-slate">{site.owner.bio}</p>
         </article>
         <article id="rpls" class="border border-line bg-white p-6">
-          <ImageSlot label="[ADD PHOTO: RPLS]" ratio="aspect-[4/3]" />
+          <ImageSlot label="[ADD PHOTO: Michael Black]" ratio="aspect-[4/3]" />
           <h3 class="mt-6 text-3xl"><Ph v={site.surveyor.name} />, RPLS</h3>
           <p class="font-semibold text-red">Texas Registered Professional Land Surveyor{rplsNo && <> No. {rplsNo}</>}</p>
           <p class="mt-3 text-slate">{S
             ? 'Our RPLS plans ground control, reviews accuracy against independent checkpoints, and signs and seals survey deliverables. Surveying services are performed under their responsible charge.'
-            : 'Our RPLS helps plan ground control and reviews accuracy against independent checkpoints, so every mapping deliverable is held to a surveyor’s standard.'} [ADD A SHORT BIO.]</p>
+            : 'Our RPLS helps plan ground control and reviews accuracy against independent checkpoints, so every mapping deliverable is held to a surveyor’s standard.'}</p>
+          <p class="mt-3 text-slate">{site.surveyor.bio}</p>
         </article>
       </div>
       {!isFilled(site.surveyor.name) && <p class="mt-6 text-sm text-slate">Placeholders in brackets are filled in by the owner before launch.</p>}

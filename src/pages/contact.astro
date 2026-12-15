@@ -27,7 +27,7 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'Get a Quote', href: '/cont
         <ul class="mt-4 space-y-3">
           <li><a href={telHref} class="flex min-h-11 items-center gap-3 font-semibold" data-track="call-contact"><Icon name="phone" class="h-5 w-5 text-red" /><Ph v={site.phone.display} /></a></li>
           <li><a href={mailHref} class="flex min-h-11 items-center gap-3 font-semibold break-all" data-track="email-contact"><Icon name="mail" class="h-5 w-5 text-red" /><Ph v={site.email} /></a></li>
-          <li class="flex items-start gap-3"><Icon name="clock" class="mt-0.5 h-5 w-5 shrink-0 text-red" /><span><Ph v={site.hours} /></span></li>
+          <li class="flex items-start gap-3"><Icon name="clock" class="mt-0.5 h-5 w-5 shrink-0 text-red" /><span>{site.hours}</span></li>
         </ul>
       </div>
       <div class="border border-line p-6">
@@ -39,7 +39,7 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'Get a Quote', href: '/cont
         <p><strong class="text-navy">{site.owner.name}</strong>, FAA Part 107 certified remote pilot</p>
         <p class="mt-2"><strong class="text-navy"><Ph v={site.surveyor.name} />, RPLS</strong>, Texas Registered Professional Land Surveyor{rplsNo && <> No. {rplsNo}</>}</p>
         {S && <p class="mt-2">TBPELS Surveying Firm Registration No. <Ph v={site.surveyor.firmRegistrationNumber} /></p>}
-        <p class="mt-2">{site.insurance.summary}</p>
+        {site.insurance.active && <p class="mt-2">{site.insurance.summary}</p>}
       </div>
     </aside>
   </section>

@@ -23,9 +23,9 @@ const hero = await responsiveSources(heroImg, [480, 768, 1024, 1400], '(min-widt
 const trust = [
   { icon: 'drone', label: 'FAA Part 107 Certified' },
   { icon: 'seal', label: 'Texas RPLS on Staff' },
-  { icon: 'shield', label: 'Fully Insured' },
+  site.insurance.active ? { icon: 'shield', label: 'Fully Insured' } : { icon: 'cross', label: 'Christian, Family-Run' },
   { icon: 'pin', label: 'Serving all of DFW' },
-  { icon: 'clock', label: turnaroundText, ph: true },
+  { icon: 'clock', label: turnaroundText },
 ];
 
 const why = [
@@ -81,7 +81,7 @@ const homeFaqs = faqs.filter((f) => f.home);
       {trust.map((t) => (
         <li class="flex items-center gap-3 font-label text-lg font-bold uppercase leading-tight tracking-wide">
           <Icon name={t.icon} class="h-7 w-7 shrink-0 text-red" />
-          <span>{t.ph ? <>Data in <Ph v={site.turnaroundDays} /> business days</> : t.label}</span>
+          <span>{t.label}</span>
         </li>
       ))}
     </ul>
@@ -223,6 +223,26 @@ const homeFaqs = faqs.filter((f) => f.home);
           </li>
         ))}
       </ul>
+    </div>
+  </section>
+
+  <!-- FAITH & VALUES -->
+  <section class="border-y border-line bg-ground py-16 sm:py-24" aria-labelledby="faith-h">
+    <div class="container-x grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+      <div>
+        <SectionHeading eyebrow="Our foundation" title="Faith-driven. Family-run." id="faith-h" />
+        <p class="mt-5 text-lg text-slate">Lone Star Aerial Mapping is a Christian, family business. We see our work as service, so we try to do it the way Scripture says: with all our heart, as working for the Lord. For a company that measures things, that starts with honest numbers.</p>
+        <ul class="mt-6 space-y-3">
+          <li class="flex gap-3"><Icon name="check" class="mt-1 h-5 w-5 shrink-0 text-red" /><span><strong>Integrity.</strong> Every controlled deliverable comes with an accuracy report, and we tell you plainly what the data can and cannot be used for.</span></li>
+          <li class="flex gap-3"><Icon name="check" class="mt-1 h-5 w-5 shrink-0 text-red" /><span><strong>Stewardship.</strong> We treat your site, your schedule and your budget like they were our own.</span></li>
+          <li class="flex gap-3"><Icon name="check" class="mt-1 h-5 w-5 shrink-0 text-red" /><span><strong>Service.</strong> We show up when we say we will, answer the phone, and treat every crew with respect.</span></li>
+        </ul>
+      </div>
+      <figure class="tick-frame border border-line bg-white p-8 sm:p-10">
+        <Icon name="cross" class="h-8 w-8 text-red" />
+        <blockquote class="mt-4 font-heading text-2xl font-bold leading-snug sm:text-3xl">“{site.faith.measureVerse}”</blockquote>
+        <figcaption class="mt-4 font-label text-sm font-bold uppercase tracking-[0.2em] text-slate">{site.faith.measureRef}</figcaption>
+      </figure>
     </div>
   </section>
 
