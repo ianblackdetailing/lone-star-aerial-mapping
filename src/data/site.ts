@@ -47,7 +47,7 @@ export const site = {
   name: 'Lone Star Aerial Mapping',
   shortName: 'Lone Star Aerial',
   /** Full production URL, no trailing slash. The business name stays "Lone Star Aerial Mapping". */
-  url: 'https://lonestaraerial.com',
+  url: 'https://lonestaraerialmapping.com',
   tagline: 'Drone mapping for DFW construction',
   description:
     'Drone mapping for construction across Dallas–Fort Worth: orthomosaic maps, stockpile volumes, cut/fill tracking, progress monitoring and 3D site models.',
