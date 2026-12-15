@@ -10,7 +10,7 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'About', href: '/about/' }]
 ---
 <Base
   title="About Lone Star Aerial Mapping | DFW Drone Team"
-  description="Lone Star Aerial Mapping is owned by Ian Black, FAA Part 107 pilot, and works with Trinity Land Surveying LLC, owned by Texas RPLS Michael Black."
+  description="Lone Star Aerial Mapping is owned by Ian Black, FAA Part 107 pilot, and is partnered with Trinity Land Surveying LLC, owned by Texas RPLS Michael Black."
   og="about"
   crumbs={crumbs}
 >
@@ -22,7 +22,7 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'About', href: '/about/' }]
       <p>Construction teams in DFW kept running into the same problem. A drone company would fly the site and hand over a map, and then someone had to find a surveyor to tie it in, check it or turn it into something an engineer could use. Two companies, two schedules, two invoices and a hand-off in the middle where things got lost.</p>
       <p>{S
         ? 'We put a pilot and a licensed surveyor on the same team. The same flight produces your construction maps and the data for sealed survey work, with one point of contact from quote to delivery.'
-        : `Lone Star Aerial Mapping is owned and run by ${site.owner.name}. We work with ${site.surveyor.firm}, owned by ${site.surveyor.name}, a licensed Texas RPLS, so every mapping job is planned with real ground control and checked against the ground before it reaches you. You still have one point of contact from quote to delivery: Ian.`}</p>
+        : `Lone Star Aerial Mapping is owned and run by ${site.owner.name}. We are partnered with ${site.surveyor.firm}, owned by ${site.surveyor.name}, a licensed Texas RPLS, so every mapping job is planned with real ground control and checked against the ground before it reaches you. You still have one point of contact from quote to delivery: Ian.`}</p>
       <h2>Faith and family</h2>
       <p>Lone Star Aerial Mapping is a Christian business owned by Ian Black. Ian grew up around his dad’s surveying work at {site.surveyor.firm}, and this company puts that surveying background together with modern drone mapping.</p>
       <p>Our faith is the reason we care so much about doing the work right. “{site.faith.verse}” ({site.faith.verseRef}). In a business built on measurement, that means accurate numbers, honest reports and quotes you can trust.</p>
@@ -40,7 +40,7 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'About', href: '/about/' }]
         <p class="font-heading text-xl font-bold uppercase">Credentials</p>
         <ul class="mt-4 space-y-3">
           <li class="flex gap-3"><Icon name="drone" class="h-6 w-6 shrink-0 text-red" /><span><strong>{site.owner.name}</strong>: FAA Part 107 certified remote pilot</span></li>
-          <li class="flex gap-3"><Icon name="seal" class="h-6 w-6 shrink-0 text-red" /><span>We work with <strong>{site.surveyor.firm}</strong>, owned by <strong><Ph v={site.surveyor.name} />, RPLS</strong>, a licensed Texas Registered Professional Land Surveyor{rplsNo && <> No. {rplsNo}</>}</span></li>
+          <li class="flex gap-3"><Icon name="seal" class="h-6 w-6 shrink-0 text-red" /><span>Partnered with <strong>{site.surveyor.firm}</strong>, owned by <strong><Ph v={site.surveyor.name} />, RPLS</strong>, a licensed Texas Registered Professional Land Surveyor{rplsNo && <> No. {rplsNo}</>}</span></li>
           {site.insurance.active && <li class="flex gap-3"><Icon name="shield" class="h-6 w-6 shrink-0 text-red" /><span><strong>Fully insured.</strong> Certificate of insurance on request. Coverage: <Ph v={site.insurance.coverage} /></span></li>}
           {S && <li class="flex gap-3"><Icon name="doc" class="h-6 w-6 shrink-0 text-red" /><span><strong>TBPELS Surveying Firm Registration No. <Ph v={site.surveyor.firmRegistrationNumber} /></strong></span></li>}
         </ul>

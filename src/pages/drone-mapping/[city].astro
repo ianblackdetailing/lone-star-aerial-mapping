@@ -67,7 +67,7 @@ const schema = [
         <li>Our FAA Part 107 pilot flies the site, usually without stopping work.</li>
         <li>You get your maps, volumes or progress records with an accuracy report, typically in <Ph v={site.turnaroundDays} /> business days.</li>
       </ol>
-      <p>{S ? 'Our pilot and our Texas RPLS work on the same team, so mapping and sealed survey work can come from the same flight with one point of contact.' : `We work with ${site.surveyor.firm}, owned by Texas RPLS ${site.surveyor.name}, so every job is planned with real ground control and checked against independent checkpoints.`}</p>
+      <p>{S ? 'Our pilot and our Texas RPLS work on the same team, so mapping and sealed survey work can come from the same flight with one point of contact.' : `We are partnered with ${site.surveyor.firm}, owned by Texas RPLS ${site.surveyor.name}, so every job is planned with real ground control and checked against independent checkpoints.`}</p>
 
       <h2>{c.name} questions</h2>
       <div class="!mt-4"><Faq items={c.faqs} /></div>

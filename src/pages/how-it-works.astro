@@ -61,7 +61,7 @@ const steps = [
     <div class="mt-16 grid gap-6 border-t border-line pt-10 lg:grid-cols-2">
       <div>
         <h2 class="text-2xl">Who does the work</h2>
-        <p class="mt-3 text-slate">{site.owner.name}, owner and FAA Part 107 certified remote pilot, plans and flies the job. {S ? <>Our Texas RPLS, <Ph v={site.surveyor.name} />, sets control, reviews accuracy and signs and seals survey deliverables.</> : <>We work with {site.surveyor.firm}, owned by <Ph v={site.surveyor.name} />, a licensed Texas Registered Professional Land Surveyor, for a surveyor’s perspective on control and accuracy.</>} The person who quotes the job is the person who flies it.</p>
+        <p class="mt-3 text-slate">{site.owner.name}, owner and FAA Part 107 certified remote pilot, plans and flies the job. {S ? <>Our Texas RPLS, <Ph v={site.surveyor.name} />, sets control, reviews accuracy and signs and seals survey deliverables.</> : <>We are partnered with {site.surveyor.firm}, owned by <Ph v={site.surveyor.name} />, a licensed Texas Registered Professional Land Surveyor, for a surveyor’s perspective on control and accuracy.</>} The person who quotes the job is the person who flies it.</p>
       </div>
       {equipmentKnown && (
         <div>

@@ -57,7 +57,7 @@ const linkCls = 'inline-block py-1.5 text-midgray no-underline hover:text-white 
     <div class="container-x grid gap-4 py-8 text-sm text-midgray lg:grid-cols-2">
       <ul class="space-y-1">
         <li><strong class="text-white">{site.owner.name}</strong> — Owner, FAA Part 107 certified remote pilot</li>
-        <li>Working with <strong class="text-white">{site.surveyor.firm}</strong>, owned by <Ph v={site.surveyor.name} />, Texas RPLS{rplsNo && <> No. {rplsNo}</>}</li>
+        <li>Partnered with <strong class="text-white">{site.surveyor.firm}</strong>, owned by <Ph v={site.surveyor.name} />, Texas RPLS{rplsNo && <> No. {rplsNo}</>}</li>
         {site.insurance.active && <li>{site.insurance.summary}</li>}
       </ul>
       <div class="space-y-2">

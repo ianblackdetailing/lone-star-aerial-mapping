@@ -22,7 +22,7 @@ const hero = await responsiveSources(heroImg, [480, 768, 1024, 1400], '(min-widt
 
 const trust = [
   { icon: 'drone', label: 'FAA Part 107 Certified' },
-  { icon: 'seal', label: 'Works with a Texas RPLS' },
+  { icon: 'seal', label: 'Partnered with a Texas RPLS' },
   site.insurance.active ? { icon: 'shield', label: 'Fully Insured' } : { icon: 'cross', label: 'Christian-Owned' },
   { icon: 'pin', label: 'Serving all of DFW' },
   { icon: 'clock', label: turnaroundText },
@@ -46,7 +46,7 @@ const homeFaqs = faqs.filter((f) => f.home);
 ---
 <Base
   title="Drone Mapping DFW for Construction | Lone Star Aerial"
-  description="Drone mapping for DFW construction: orthomosaics, stockpile volumes, cut/fill and progress monitoring. FAA Part 107 pilot working with a Texas RPLS firm."
+  description="Drone mapping for DFW construction: orthomosaics, stockpile volumes, cut/fill and progress monitoring. FAA Part 107 pilot partnered with a Texas RPLS firm."
   og="home"
   preloadImage={{ href: hero.avif.first, srcset: hero.avif.srcset, sizes: hero.sizes, type: 'image/avif' }}
   ctaTitle="Put your site on the map"
@@ -101,7 +101,7 @@ const homeFaqs = faqs.filter((f) => f.home);
           </div>
         ) : (
           <div class="prose-lsa mt-6 text-lg">
-            <p>Most drone companies hand you a map and leave the rest to you. We work differently. We work with {site.surveyor.firm}, owned by {site.surveyor.name}, a licensed Texas Registered Professional Land Surveyor, so every job is planned with a surveyor’s discipline: real ground control, independent checkpoints and an honest accuracy report.</p>
+            <p>Most drone companies hand you a map and leave the rest to you. We work differently. We are partnered with {site.surveyor.firm}, owned by {site.surveyor.name}, a licensed Texas Registered Professional Land Surveyor, so every job is planned with a surveyor’s discipline: real ground control, independent checkpoints and an honest accuracy report.</p>
             <p>You deal with one point of contact from the quote to the delivery. The person who quotes the job is the person who plans it and flies it.</p>
             <p class="text-base text-slate">Mapping, volume and progress deliverables are aerial data products, not land surveys.</p>
           </div>
@@ -110,7 +110,7 @@ const homeFaqs = faqs.filter((f) => f.home);
       <ol class="grid gap-4 sm:grid-cols-2">
         {[
           { n: '01', t: 'FAA Part 107 pilot', d: `${site.owner.name} plans and flies every job and handles FAA airspace authorization.` },
-          { n: '02', t: 'Texas RPLS', d: S ? 'Our Registered Professional Land Surveyor sets control, checks accuracy and seals survey work.' : `We work with ${site.surveyor.firm}, owned by ${site.surveyor.name}, RPLS, for a surveyor’s eye on control and accuracy.` },
+          { n: '02', t: 'Texas RPLS', d: S ? 'Our Registered Professional Land Surveyor sets control, checks accuracy and seals survey work.' : `Partnered with ${site.surveyor.firm}, owned by ${site.surveyor.name}, RPLS, for a surveyor’s eye on control and accuracy.` },
           { n: '03', t: 'One flight', d: S ? 'Maps, volumes, progress records and survey data from the same visit.' : 'Maps, volumes and progress records from the same visit.' },
           { n: '04', t: 'One contact', d: S ? 'One call, one schedule, one invoice. No hand-off between companies.' : 'One call, one schedule, one invoice from Lone Star Aerial Mapping.' },
         ].map((c) => (

@@ -295,7 +295,7 @@ In Plausible, add these as custom-event goals. In GA4, mark `quote_submit` as a 
 
 ## 11. Faith, insurance and bios
 
-- **Surveyor relationship:** Michael Black, RPLS owns Trinity Land Surveying LLC, a separate company (`site.surveyor.firm`). He is not an owner or employee of Lone Star Aerial Mapping; the site says Lone Star *works with* Trinity. The `surveyingEnabled` copy ("our RPLS", "our survey team") assumes an RPLS inside the firm, so rewrite it before ever turning that flag on.
+- **Surveyor relationship:** Michael Black, RPLS owns Trinity Land Surveying LLC, a separate company (`site.surveyor.firm`). He is not an owner or employee of Lone Star Aerial Mapping; the site says Lone Star is *partnered with* Trinity. The `surveyingEnabled` copy ("our RPLS", "our survey team") assumes an RPLS inside the firm, so rewrite it before ever turning that flag on.
 - **Faith:** the business is presented as Christian-owned, with family roots in Texas land surveying.
   - Home page "Our foundation" section with Proverbs 11:1, footer verse (Colossians 3:23), About page "Faith and family", and the trust strip item.
   - Verses (NIV) live in `site.faith` in `src/data/site.ts`.
