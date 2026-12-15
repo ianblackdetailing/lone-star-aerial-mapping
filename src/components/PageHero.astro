@@ -10,8 +10,8 @@ const { crumbs, eyebrow, title, intro } = Astro.props;
   <div class="absolute inset-0 bg-[url(/img/contours.svg)] bg-cover opacity-[0.18]" aria-hidden="true"></div>
   <div class="container-x relative py-10 sm:py-14">
     <Breadcrumbs crumbs={crumbs} dark />
-    {eyebrow && <p class="eyebrow mt-6 text-orange">{eyebrow}</p>}
-    <h1 class="mt-3 max-w-4xl text-4xl sm:text-5xl lg:text-6xl">{title}</h1>
+    {eyebrow && <p class="eyebrow mt-6 text-white">{eyebrow}</p>}
+    <h1 class="mt-3 max-w-4xl text-3xl sm:text-4xl lg:text-5xl">{title}</h1>
     {intro && <p class="mt-5 max-w-2xl text-lg text-midgray">{intro}</p>}
     <slot />
   </div>

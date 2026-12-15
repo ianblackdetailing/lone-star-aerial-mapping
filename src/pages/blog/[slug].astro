@@ -28,16 +28,16 @@ const others = (await getCollection('blog', ({ data }) => !data.draft)).filter((
     {d.updatedDate && <meta property="article:modified_time" content={d.updatedDate.toISOString()} />}
   </Fragment>
   <PageHero crumbs={crumbs} eyebrow="Field notes" title={d.title}>
-    <p class="mt-5 text-midgray">By <a href="/about/" class="text-white underline decoration-orange">{d.author}</a>, {site.owner.role} · <time datetime={d.pubDate.toISOString().slice(0, 10)}>{fmt(d.pubDate)}</time>{d.updatedDate && <> · Updated <time datetime={d.updatedDate.toISOString().slice(0, 10)}>{fmt(d.updatedDate)}</time></>}</p>
+    <p class="mt-5 text-midgray">By <a href="/about/" class="text-white underline decoration-red">{d.author}</a>, {site.owner.role} · <time datetime={d.pubDate.toISOString().slice(0, 10)}>{fmt(d.pubDate)}</time>{d.updatedDate && <> · Updated <time datetime={d.updatedDate.toISOString().slice(0, 10)}>{fmt(d.updatedDate)}</time></>}</p>
   </PageHero>
   <article class="container-x py-14 sm:py-20">
     <div class="prose-lsa text-[1.0625rem] sm:text-lg">
       <Content />
     </div>
     <aside class="mt-16 max-w-3xl border-t border-line pt-8" aria-labelledby="more-h">
-      <h2 id="more-h" class="text-3xl">More guides</h2>
+      <h2 id="more-h" class="text-2xl">More guides</h2>
       <ul class="mt-4 space-y-2">
-        {others.map((o) => <li><a href={`/blog/${o.id}/`} class="inline-block py-1.5 font-semibold underline decoration-orange decoration-2">{o.data.title}</a></li>)}
+        {others.map((o) => <li><a href={`/blog/${o.id}/`} class="inline-block py-1.5 font-semibold underline decoration-red decoration-2">{o.data.title}</a></li>)}
       </ul>
     </aside>
   </article>

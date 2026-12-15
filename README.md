@@ -2,7 +2,7 @@
 
 Marketing website for **Lone Star Aerial Mapping**, a drone mapping company serving construction across Dallas–Fort Worth.
 
-- **Stack:** Astro 7 (static output), Tailwind CSS 4, TypeScript, self-hosted fonts (Barlow Condensed + Inter).
+- **Stack:** Astro 7 (static output), Tailwind CSS 4, TypeScript, self-hosted fonts (Saira Expanded + Saira + Inter).
 - **Hosting:** Netlify (config in `netlify.toml`). The quote form runs through a Netlify Function.
 - **JavaScript:** about 3 KB gzipped per page (mobile menu, form validation and click tracking). No frameworks.
 - **One settings file:** every business fact lives in [`src/data/site.ts`](src/data/site.ts).
@@ -30,7 +30,7 @@ The dev server runs at http://localhost:4321 and reloads as you edit.
 | `npm run preview` | Serves the built `dist/` folder locally |
 | `npm run check:site` | Re-runs the quality checks on `dist/` (add `-- --verbose` for word counts, contrast ratios and JS size) |
 | `npm run lighthouse` | Lighthouse (mobile) on Home, a service page, a city page and Contact. Needs `npm run preview` running first. Set `CHROME_PATH` if Chrome is not found automatically. |
-| `npm run brand` | Regenerates the favicon set, OG images, header logo, contour texture and hero illustration |
+| `npm run brand` | Regenerates the logo files, favicon set, OG images, contour texture and hero illustration from `brand/logo-source.jpg` |
 | `npm run check` | TypeScript and Astro type check |
 
 ### What `npm run build` checks
@@ -66,7 +66,7 @@ email: 'ian@lonestaraerial.com',
 
 While a value is still a placeholder:
 
-- it shows on the page **in brackets with a dashed orange outline**, so it is easy to spot, and
+- it shows on the page **in brackets with a dashed red outline**, so it is easy to spot, and
 - it is **left out of the structured data** that Google reads.
 
 The phone number becomes a working tap-to-call link as soon as `e164` is filled in. Until then, Call buttons go to the Contact page.
@@ -153,7 +153,6 @@ The stockpile, progress and other mapping pages always carry a short note: *"Map
 
 | File | Placeholder |
 |---|---|
-| `public/logo.png` | **The logo is a generated placeholder** (the real file was not in the repo). Replace `public/logo.png` with the real horizontal lockup and run `npm run build`. The header logo is regenerated from it automatically. `public/logo.svg` is the placeholder vector version; delete or replace it. |
 | `src/pages/about.astro` line 56 | `[ADD PHOTO: Ian Black]` |
 | `src/pages/about.astro` line 59 | `[ADD A SHORT BIO …]` for Ian |
 | `src/pages/about.astro` line 62 | `[ADD PHOTO: RPLS]` |
@@ -169,7 +168,7 @@ To find any placeholders that are left, search the code:
 grep -rnE "\[[A-Z][^]]*\]" src --include=*.ts --include=*.astro --include=*.md
 ```
 
-On the live pages, leftover placeholders have the dashed orange outline.
+On the live pages, leftover placeholders have the dashed red outline.
 
 ### Pricing reference (owner only, not published)
 
@@ -295,11 +294,21 @@ In Plausible, add these as custom-event goals. In GA4, mark `quote_submit` as a 
 
 ## 11. Brand notes
 
-- Navy `#0E1A2B`, survey orange `#F28C28`, light ground `#F5F7FA`, mid-gray `#B7C2D0` (only on navy).
-- Buttons use navy text on orange (7.1:1). Orange-toned text on light backgrounds uses the darker `#A5520A` (5.5:1); bright orange is never used for body text on white. The build checks these ratios.
-- Headings: Barlow Condensed 700/800, uppercase for H1/H2. Body: Inter. Fonts are self-hosted in `public/fonts/` with `font-display: swap`; the heading weight is preloaded.
-- `public/emblem.svg` is the emblem alone (circle, crosshair ticks, star), used for the favicon set and small spots. It was drawn to match the logo description. Swap it for an official vector if you have one.
-- The hero image (`src/assets/hero-site-plan.png`) is a generated **illustration** of a site plan, labelled as such on the page. Replace it with a real drone orthomosaic when you have one you can share (keep the same file name, or update the import in `src/pages/index.astro`).
+- **Logo:** the official artwork is `brand/logo-source.jpg` (stacked lockup on white). `npm run brand` (part of every build) derives everything else from it:
+  - `public/logo.png` (transparent, navy) and `public/logo-white.png` (knockout for navy grounds): the full stacked logo, used for schema.org and print/social.
+  - `public/logo-mark*.png|webp`: the drone-and-star mark, used in the header and footer next to the wordmark, which is set in Saira Expanded to match the logo.
+  - The favicons, app icons and OG images (white drone on navy).
+  - For new artwork, replace `brand/logo-source.jpg` with the same layout. If the layout changes, adjust the crop boxes in `REGIONS` in `scripts/generate-brand-assets.mjs`. A vector (SVG/AI/EPS) from your designer would give sharper small sizes.
+- **Colours** (sampled from the logo):
+  - Navy `#02234F`, logo red `#D90519`, light ground `#F5F7FA`, mid-gray `#BCC8D8` (only on navy).
+  - Buttons are white on red (5.3:1). Red text is used only on white or light grounds (5.3:1).
+  - Red on navy is too low-contrast (2.9:1), so on navy, text and icons are white or mid-gray and red appears only as rules and borders. Focus rings turn white on navy.
+  - The build checks these ratios and fails if red text is placed on a navy section.
+- **Type:**
+  - Headings: Saira Expanded 800/700, uppercase for H1/H2.
+  - Buttons, eyebrows and labels: Saira 700.
+  - Body: Inter.
+  - The Saira files are static instances cut from the variable font by `scripts/build-fonts.py` (about 14 KB each), self-hosted in `public/fonts/` with `font-display: swap`. The heading weight is preloaded.
 
 ## 12. Project layout
 
@@ -315,5 +324,6 @@ src/
   lib/quote.ts          ← form fields + validation (shared with the server)
 netlify/functions/quote.mts  ← server-side form handler
 scripts/                ← brand asset generator, quality checks, Lighthouse runner
+brand/                  ← official logo artwork + font instances used by the asset generator
 public/                 ← fonts, logo, favicons, OG images, manifest
 ```

@@ -20,7 +20,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month:
         <li>
           <article class="flex h-full flex-col border border-line p-6 sm:p-8">
             <p class="text-sm text-slate"><time datetime={p.data.pubDate.toISOString().slice(0, 10)}>{fmt(p.data.pubDate)}</time> · {p.data.author}</p>
-            <h2 class="mt-3 text-3xl normal-case"><a href={`/blog/${p.id}/`} class="no-underline hover:text-orange-dark">{p.data.title}</a></h2>
+            <h2 class="mt-3 text-2xl normal-case"><a href={`/blog/${p.id}/`} class="no-underline hover:text-red">{p.data.title}</a></h2>
             <p class="mt-3 flex-1 text-slate">{p.data.description}</p>
             <a href={`/blog/${p.id}/`} class="mt-5 inline-flex items-center gap-2 font-semibold" aria-hidden="true" tabindex="-1">Read the guide<Icon name="arrow" class="h-5 w-5" /></a>
           </article>

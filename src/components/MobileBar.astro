@@ -3,8 +3,8 @@ import { telHref } from '../data/site';
 import Icon from './Icon.astro';
 ---
 <div class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 border-t border-navy-700 bg-navy shadow-[0_-4px_16px_rgb(0_0_0/0.15)] lg:hidden" style="padding-bottom: env(safe-area-inset-bottom)">
-  <a href={telHref} class="flex min-h-14 items-center justify-center gap-2 font-heading text-lg font-bold uppercase tracking-wider text-white no-underline" data-track="call-mobile-bar">
-    <Icon name="phone" class="h-5 w-5 text-orange" />Call
+  <a href={telHref} class="flex min-h-14 items-center justify-center gap-2 font-label text-lg font-bold uppercase tracking-wider text-white no-underline" data-track="call-mobile-bar">
+    <Icon name="phone" class="h-5 w-5 text-white" />Call
   </a>
-  <a href="/contact/" class="flex min-h-14 items-center justify-center gap-2 bg-orange font-heading text-lg font-bold uppercase tracking-wider text-navy no-underline" data-cta="quote" data-cta-location="mobile-bar">Get a Quote</a>
+  <a href="/contact/" class="flex min-h-14 items-center justify-center gap-2 bg-red font-label text-lg font-bold uppercase tracking-wider text-white no-underline" data-cta="quote" data-cta-location="mobile-bar">Get a Quote</a>
 </div>

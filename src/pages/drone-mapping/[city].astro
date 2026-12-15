@@ -83,9 +83,9 @@ const schema = [
         <p class="font-heading text-xl font-bold uppercase">Nearby service areas</p>
         <ul class="mt-3 divide-y divide-line">
           {neighbors.map((n) => (
-            <li><a href={`/drone-mapping/${n.slug}/`} class="flex min-h-12 items-center gap-2 font-semibold no-underline hover:text-orange-dark"><Icon name="pin" class="h-5 w-5 text-orange-dark" />Drone mapping in {n.name}</a></li>
+            <li><a href={`/drone-mapping/${n.slug}/`} class="flex min-h-12 items-center gap-2 font-semibold no-underline hover:text-red"><Icon name="pin" class="h-5 w-5 text-red" />Drone mapping in {n.name}</a></li>
           ))}
-          <li><a href="/service-area/" class="flex min-h-12 items-center gap-2 font-semibold no-underline hover:text-orange-dark"><Icon name="map" class="h-5 w-5 text-orange-dark" />Full DFW service area</a></li>
+          <li><a href="/service-area/" class="flex min-h-12 items-center gap-2 font-semibold no-underline hover:text-red"><Icon name="map" class="h-5 w-5 text-red" />Full DFW service area</a></li>
         </ul>
       </nav>
     </aside>

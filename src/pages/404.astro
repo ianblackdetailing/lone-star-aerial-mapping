@@ -11,8 +11,8 @@ const links = [
 ---
 <Base title="Page Not Found (404) | Lone Star Aerial Mapping" description="That page is not on the map. Find drone mapping services, pricing, the DFW service area or get a quote." noindex>
   <section class="grid-bg container-x py-20 sm:py-28">
-    <p class="eyebrow text-orange-dark">Error 404</p>
-    <h1 class="mt-3 text-5xl sm:text-6xl">This page is off the map</h1>
+    <p class="eyebrow text-red">Error 404</p>
+    <h1 class="mt-3 text-4xl sm:text-5xl">This page is off the map</h1>
     <p class="mt-4 max-w-xl text-lg text-slate">The page you were looking for has moved or never existed. Try one of these instead:</p>
     <ul class="mt-8 grid max-w-2xl gap-3 sm:grid-cols-2">
       {links.map((l) => <li><a href={l.href} class="flex min-h-12 items-center justify-between border border-line bg-white px-4 font-semibold no-underline hover:border-navy">{l.label}<Icon name="arrow" class="h-5 w-5" /></a></li>)}

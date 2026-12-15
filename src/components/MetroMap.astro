@@ -25,11 +25,11 @@ const airports: { name: string; lat: number; lon: number; dx: number; dy?: numbe
 ];
 const labelPos: Record<string, { dx: number; dy: number; anchor?: string }> = {
   dallas: { dx: 14, dy: 22 },
-  'fort-worth': { dx: -14, dy: 26, anchor: 'end' },
+  'fort-worth': { dx: 8, dy: -16, anchor: 'start' },
   northlake: { dx: -14, dy: -10, anchor: 'end' },
   denton: { dx: -16, dy: -10, anchor: 'end' },
   frisco: { dx: -14, dy: 6, anchor: 'end' },
-  mckinney: { dx: 14, dy: 26 },
+  mckinney: { dx: 0, dy: -18, anchor: 'middle' },
   plano: { dx: 14, dy: 6 },
   arlington: { dx: 0, dy: 34, anchor: 'middle' },
   irving: { dx: -14, dy: 26, anchor: 'end' },
@@ -47,7 +47,7 @@ const labelPos: Record<string, { dx: number; dy: number; anchor?: string }> = {
     <g aria-hidden="true">
       {airports.map((a) => (
         <g>
-          <circle cx={x(a.lon)} cy={y(a.lat)} r="46" fill="#0E1A2B" fill-opacity="0.05" stroke="#4A5668" stroke-dasharray="4 4" />
+          <circle cx={x(a.lon)} cy={y(a.lat)} r="46" fill="#02234F" fill-opacity="0.05" stroke="#4A5668" stroke-dasharray="4 4" />
           <path d={`M${x(a.lon) - 7} ${y(a.lat)}h14M${x(a.lon)} ${y(a.lat) - 7}v14`} stroke="#4A5668" stroke-width="2" />
           <text x={x(a.lon) + a.dx} y={y(a.lat) + (a.dy ?? 62)} text-anchor={a.anchor ?? "middle"} font-size="14" fill="#4A5668" font-family="Inter, sans-serif" paint-order="stroke" stroke="#F5F7FA" stroke-width="4">✈ {a.name}</text>
         </g>
@@ -64,8 +64,8 @@ const labelPos: Record<string, { dx: number; dy: number; anchor?: string }> = {
       return (
         <a href={`/drone-mapping/${c.slug}/`} aria-label={`Drone mapping in ${c.name}`}>
           <circle cx={x(c.lon)} cy={y(c.lat)} r="22" fill="transparent" />
-          <circle cx={x(c.lon)} cy={y(c.lat)} r="9" fill="#F28C28" stroke="#0E1A2B" stroke-width="3" />
-          <text x={x(c.lon) + p.dx} y={y(c.lat) + p.dy} text-anchor={p.anchor ?? 'start'} font-size="20" font-weight="800" fill="#0E1A2B" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" paint-order="stroke" stroke="#F5F7FA" stroke-width="5" style="text-transform:uppercase;letter-spacing:.04em">{c.name}</text>
+          <circle cx={x(c.lon)} cy={y(c.lat)} r="9" fill="#D90519" stroke="#02234F" stroke-width="3" />
+          <text x={x(c.lon) + p.dx} y={y(c.lat) + p.dy} text-anchor={p.anchor ?? 'start'} font-size="18" font-weight="700" fill="#02234F" font-family="'Saira', Arial, sans-serif" paint-order="stroke" stroke="#F5F7FA" stroke-width="5" style="text-transform:uppercase;letter-spacing:.04em">{c.name}</text>
         </a>
       );
     })}

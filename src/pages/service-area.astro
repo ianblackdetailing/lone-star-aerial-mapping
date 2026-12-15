@@ -18,19 +18,19 @@ const county = (slug: string) => priorityCities.find((p) => p.slug === slug)?.co
   <section class="container-x grid gap-12 py-14 lg:grid-cols-[1.2fr_1fr] lg:py-20">
     <MetroMap />
     <div>
-      <h2 class="text-3xl sm:text-4xl">Priority cities</h2>
+      <h2 class="text-2xl sm:text-3xl">Priority cities</h2>
       <ul class="mt-6 divide-y divide-line border-y border-line">
         {cities.map((c) => (
           <li>
             <a href={`/drone-mapping/${c.slug}/`} class="group flex min-h-14 items-center justify-between gap-4 py-2 no-underline">
-              <span><span class="block font-heading text-2xl font-bold uppercase group-hover:text-orange-dark">{c.name}</span><span class="text-sm text-slate">{county(c.slug)}</span></span>
+              <span><span class="block font-heading text-2xl font-bold uppercase group-hover:text-red">{c.name}</span><span class="text-sm text-slate">{county(c.slug)}</span></span>
               <Icon name="arrow" class="h-5 w-5 shrink-0" />
             </a>
           </li>
         ))}
       </ul>
       <h2 class="mt-10 text-2xl">Also serving</h2>
-      <p class="mt-2 text-slate">{otherAreas.join(' · ')}, and anywhere else in the metroplex. Not sure if we cover your site? <a href="/contact/" class="font-semibold text-navy underline decoration-orange decoration-2">Ask us</a>.</p>
+      <p class="mt-2 text-slate">{otherAreas.join(' · ')}, and anywhere else in the metroplex. Not sure if we cover your site? <a href="/contact/" class="font-semibold text-navy underline decoration-red decoration-2">Ask us</a>.</p>
       <h2 class="mt-10 text-2xl">About DFW airspace</h2>
       <p class="mt-2 text-slate">Much of DFW sits under controlled airspace around DFW International, Dallas Love Field and several smaller towered airports such as Addison, Alliance, Meacham, McKinney and Denton. We check every site and handle FAA authorization (LAANC) as part of every job.</p>
     </div>

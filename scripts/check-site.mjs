@@ -298,7 +298,7 @@ for (const p of pages) {
 }
 const robots = fs.existsSync(path.join(dist, 'robots.txt')) ? fs.readFileSync(path.join(dist, 'robots.txt'), 'utf8') : '';
 if (!robots.includes(`Sitemap: ${SITE_URL}/sitemap-index.xml`)) err('robots.txt', 'must reference the sitemap');
-for (const f of ['favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'manifest.webmanifest', 'logo.png'])
+for (const f of ['favicon-32.png', 'favicon-48.png', 'logo-mark.png', 'logo-mark-white.png', 'logo-white.png', 'apple-touch-icon.png', 'manifest.webmanifest', 'logo.png'])
   if (!fs.existsSync(path.join(dist, f))) err('assets', `${f} missing`);
 
 // ------------------------------------------------------------------ brand contrast (WCAG AA 4.5:1)
@@ -311,18 +311,29 @@ const ratio = (a, b) => {
   return (x + 0.05) / (y + 0.05);
 };
 const pairs = [
-  ['navy on white', '0E1A2B', 'FFFFFF'],
-  ['navy on ground', '0E1A2B', 'F5F7FA'],
-  ['navy on orange (buttons)', '0E1A2B', 'F28C28'],
-  ['white on navy', 'FFFFFF', '0E1A2B'],
-  ['mid-gray on navy', 'B7C2D0', '0E1A2B'],
-  ['orange on navy', 'F28C28', '0E1A2B'],
+  ['navy on white', '02234F', 'FFFFFF'],
+  ['navy on ground', '02234F', 'F5F7FA'],
+  ['white on red (buttons)', 'FFFFFF', 'D90519'],
+  ['white on red hover', 'FFFFFF', 'A80412'],
+  ['white on navy', 'FFFFFF', '02234F'],
+  ['white on navy-800', 'FFFFFF', '0A2F62'],
+  ['mid-gray on navy', 'BCC8D8', '02234F'],
   ['slate on white', '4A5668', 'FFFFFF'],
   ['slate on ground', '4A5668', 'F5F7FA'],
-  ['orange-dark on white', 'A5520A', 'FFFFFF'],
-  ['orange-dark on ground', 'A5520A', 'F5F7FA'],
+  ['red on white', 'D90519', 'FFFFFF'],
+  ['red on ground', 'D90519', 'F5F7FA'],
   ['error red on pale red', 'B42318', 'FEF3F2'],
 ];
+// Logo red on navy is only ~2.9:1: red text/icons must never sit on a navy surface.
+for (const p of pages) {
+  for (const el of p.doc.querySelectorAll('[class*="text-red"]')) {
+    for (let a = el.parentNode; a && a.getAttribute; a = a.parentNode) {
+      const c = ` ${a.getAttribute('class') || ''} `;
+      if (/ bg-navy(-\d+)? /.test(c)) { err(p.url, `red text on navy: <${el.rawTagName} class="${el.getAttribute('class')}">`); break; }
+      if (/ bg-(white|ground) /.test(c)) break;
+    }
+  }
+}
 const contrast = pairs.map(([label, fg, bg]) => {
   const r = ratio(fg, bg);
   if (r < 4.5) err('contrast', `${label} is ${r.toFixed(2)}:1 (< 4.5)`);

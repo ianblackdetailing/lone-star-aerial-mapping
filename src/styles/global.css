@@ -1,19 +1,28 @@
 @import "tailwindcss";
 
 /* ---------- Self-hosted fonts (no third-party requests) ---------- */
+/* Saira static instances cut from the variable font by scripts/build-fonts.py.
+   "Saira Expanded" (width 125) matches the LONE STAR wordmark in the logo. */
 @font-face {
-  font-family: "Barlow Condensed";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("/fonts/barlow-condensed-latin-700-normal.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Barlow Condensed";
+  font-family: "Saira Expanded";
   font-style: normal;
   font-weight: 800;
   font-display: swap;
-  src: url("/fonts/barlow-condensed-latin-800-normal.woff2") format("woff2");
+  src: url("/fonts/saira-expanded-800.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Saira Expanded";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/saira-expanded-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Saira";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/saira-700.woff2") format("woff2");
 }
 @font-face {
   font-family: "Inter";
@@ -38,11 +47,18 @@
 }
 /* Metric-matched fallbacks keep layout stable while web fonts load (CLS). */
 @font-face {
-  font-family: "Barlow Condensed Fallback";
-  src: local("Arial Narrow"), local("Roboto Condensed"), local("DejaVu Sans Condensed"), local("Arial");
-  size-adjust: 82%;
-  ascent-override: 120%;
-  descent-override: 30%;
+  font-family: "Saira Expanded Fallback";
+  src: local("Arial Black"), local("Verdana"), local("DejaVu Sans"), local("Arial");
+  size-adjust: 104%;
+  ascent-override: 92%;
+  descent-override: 26%;
+}
+@font-face {
+  font-family: "Saira Fallback";
+  src: local("Arial"), local("Helvetica"), local("Liberation Sans");
+  size-adjust: 96%;
+  ascent-override: 102%;
+  descent-override: 28%;
 }
 @font-face {
   font-family: "Inter Fallback";
@@ -54,17 +70,19 @@
 }
 
 @theme {
-  --color-navy: #0e1a2b;
-  --color-navy-800: #16263d;
-  --color-navy-700: #22364f;
-  --color-orange: #f28c28;
-  --color-orange-dark: #a5520a; /* orange-toned text on light grounds: 5.0:1 on white */
+  /* Sampled from the logo artwork (brand/logo-source.jpg). */
+  --color-navy: #02234f;
+  --color-navy-800: #0a2f62;
+  --color-navy-700: #173d72;
+  --color-red: #d90519; /* logo red: 5.3:1 on white, use on light grounds only */
+  --color-red-dark: #a80412; /* hover state for red buttons */
   --color-ground: #f5f7fa;
-  --color-midgray: #b7c2d0; /* only on navy */
+  --color-midgray: #bcc8d8; /* only on navy: 9.0:1 */
   --color-slate: #4a5668; /* secondary text on light grounds: 7.2:1 on white */
   --color-line: #d8dee7;
 
-  --font-heading: "Barlow Condensed", "Barlow Condensed Fallback", "Arial Narrow", sans-serif;
+  --font-heading: "Saira Expanded", "Saira Expanded Fallback", "Arial Black", sans-serif;
+  --font-label: "Saira", "Saira Fallback", Arial, sans-serif;
   --font-sans: "Inter", "Inter Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
@@ -79,7 +97,7 @@
     line-height: 1.65;
   }
   h1, h2, h3, h4 {
-    @apply font-heading font-extrabold leading-[1.05] tracking-tight text-balance;
+    @apply font-heading font-extrabold leading-[1.1] text-balance;
   }
   h1, h2 {
     @apply uppercase;
@@ -87,11 +105,13 @@
   h3 { @apply font-bold; }
   a { @apply underline-offset-4; }
   :focus-visible {
-    outline: 3px solid var(--color-orange);
+    outline: 3px solid var(--color-red);
     outline-offset: 3px;
     border-radius: 2px;
   }
-  ::selection { background: var(--color-orange); color: var(--color-navy); }
+  /* Red is too dark on navy (2.9:1), so focus rings turn white there. */
+  :where(.bg-navy, .bg-navy-800, .bg-red) :focus-visible { outline-color: #fff; }
+  ::selection { background: var(--color-navy); color: #fff; }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       animation-duration: 0.001ms !important;
@@ -105,33 +125,33 @@
 @layer components {
   .container-x { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
   .eyebrow {
-    @apply inline-flex items-center gap-2 font-heading text-sm font-bold uppercase tracking-[0.2em];
+    @apply inline-flex items-center gap-2 font-label text-sm font-bold uppercase tracking-[0.22em];
   }
   .eyebrow::before {
     content: "";
-    @apply inline-block h-px w-8 bg-current;
+    @apply inline-block h-0.5 w-8 bg-red;
   }
   .btn {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 border-2 px-5 py-2.5 font-heading text-lg font-bold uppercase tracking-wider no-underline transition-colors;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 border-2 px-5 py-2.5 font-label text-lg font-bold uppercase tracking-wider no-underline transition-colors;
   }
-  /* Navy text on orange: 6.9:1 */
-  .btn-primary { @apply border-orange bg-orange text-navy hover:border-white hover:bg-white; }
-  .btn-outline-light { @apply border-white/70 text-white hover:border-orange hover:text-orange; }
+  /* White on logo red: 5.3:1 */
+  .btn-primary { @apply border-red bg-red text-white hover:border-red-dark hover:bg-red-dark; }
+  .btn-outline-light { @apply border-white/70 text-white hover:border-white hover:bg-white hover:text-navy; }
   .btn-outline-dark { @apply border-navy text-navy hover:bg-navy hover:text-white; }
   .btn-navy { @apply border-navy bg-navy text-white hover:bg-navy-700; }
 
   .tick-frame { position: relative; }
   .tick-frame::before, .tick-frame::after {
     content: ""; position: absolute; width: 14px; height: 14px; pointer-events: none;
-    border-color: var(--color-orange); border-style: solid;
+    border-color: var(--color-red); border-style: solid;
   }
   .tick-frame::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
   .tick-frame::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
 
   .grid-bg {
     background-image:
-      linear-gradient(to right, rgb(14 26 43 / 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(14 26 43 / 0.05) 1px, transparent 1px);
+      linear-gradient(to right, rgb(2 35 79 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(2 35 79 / 0.05) 1px, transparent 1px);
     background-size: 40px 40px;
   }
   .grid-bg-dark {
@@ -141,24 +161,24 @@
     background-size: 40px 40px;
   }
 
-  .ph { @apply rounded-sm bg-orange/15 px-1 font-semibold outline-1 outline-dashed outline-orange-dark; }
+  .ph { @apply rounded-sm bg-red/10 px-1 font-semibold outline-1 outline-dashed outline-red; }
 
   /* Long-form copy */
   .prose-lsa { @apply max-w-3xl; }
   .prose-lsa > * + * { margin-top: 1.1em; }
   .prose-lsa > :first-child { margin-top: 0; }
-  .prose-lsa h2 { @apply mt-12 text-3xl sm:text-4xl; }
-  .prose-lsa h3 { @apply mt-8 text-2xl; }
+  .prose-lsa h2 { @apply mt-12 text-2xl sm:text-3xl; }
+  .prose-lsa h3 { @apply mt-8 text-xl sm:text-2xl; }
   .prose-lsa h2 + *, .prose-lsa h3 + * { margin-top: 0.6em; }
-  .prose-lsa a { @apply font-semibold text-navy underline decoration-orange decoration-2 hover:text-orange-dark; }
+  .prose-lsa a { @apply font-semibold text-navy underline decoration-red decoration-2 hover:text-red; }
   .prose-lsa ul { @apply list-none space-y-2 pl-0; }
   .prose-lsa ul > li { @apply relative pl-6; }
   .prose-lsa ul > li::before {
-    content: ""; @apply absolute left-0 top-[0.7em] h-2 w-2 rotate-45 bg-orange;
+    content: ""; @apply absolute left-0 top-[0.7em] h-2 w-2 rotate-45 bg-red;
   }
   .prose-lsa ol { @apply list-decimal space-y-2 pl-6 marker:font-bold; }
   .prose-lsa strong { @apply font-semibold; }
-  .prose-lsa blockquote { @apply border-l-4 border-orange bg-ground px-5 py-3; }
+  .prose-lsa blockquote { @apply border-l-4 border-red bg-ground px-5 py-3; }
   .prose-lsa table { @apply w-full border-collapse text-left text-base; }
   .prose-lsa th, .prose-lsa td { @apply border border-line px-3 py-2 align-top; }
   .prose-lsa th { @apply bg-ground font-semibold; }

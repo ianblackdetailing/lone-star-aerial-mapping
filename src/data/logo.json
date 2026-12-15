@@ -1,10 +1,8 @@
 {
-  "src": "/logo-header.png",
-  "webp": "/logo-header.webp",
-  "width": 384,
-  "height": 96,
-  "original": {
-    "width": 1200,
-    "height": 300
-  }
+  "src": "/logo-mark.png",
+  "webp": "/logo-mark.webp",
+  "white": "/logo-mark-white.png",
+  "whiteWebp": "/logo-mark-white.webp",
+  "width": 127,
+  "height": 104
 }

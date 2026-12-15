@@ -33,7 +33,7 @@ const crumbs = [
         <p class="font-heading text-xl font-bold uppercase">Most-used services</p>
         <ul class="mt-3 divide-y divide-line">
           {svc.map((s) => (
-            <li><a href={`/services/${s.slug}/`} class="flex min-h-12 items-center gap-3 font-semibold no-underline hover:text-orange-dark"><Icon name={s.icon} class="h-5 w-5 text-orange-dark" />{s.name}</a></li>
+            <li><a href={`/services/${s.slug}/`} class="flex min-h-12 items-center gap-3 font-semibold no-underline hover:text-red"><Icon name={s.icon} class="h-5 w-5 text-red" />{s.name}</a></li>
           ))}
         </ul>
       </div>
@@ -45,7 +45,7 @@ const crumbs = [
   </div>
   <section class="border-t border-line bg-ground py-12" aria-labelledby="other-ind">
     <div class="container-x">
-      <h2 id="other-ind" class="text-3xl">Other industries we serve</h2>
+      <h2 id="other-ind" class="text-2xl">Other industries we serve</h2>
       <ul class="mt-6 flex flex-wrap gap-3">
         {others.map((o) => <li><a href={`/industries/${o.slug}/`} class="inline-flex min-h-11 items-center border border-line bg-white px-4 font-semibold no-underline hover:border-navy">{o.name}</a></li>)}
       </ul>

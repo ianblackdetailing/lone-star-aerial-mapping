@@ -1,7 +1,7 @@
 ---
 import { site, priorityCities, telHref, mailHref, disclaimers, isFilled, rplsNo } from '../data/site';
 import { services } from '../data/services';
-import Emblem from './Emblem.astro';
+import Wordmark from './Wordmark.astro';
 import Ph from './Ph.astro';
 const year = new Date().getFullYear();
 const socials = Object.entries(site.social).filter(([, v]) => isFilled(v));
@@ -12,8 +12,7 @@ const linkCls = 'inline-block py-1.5 text-midgray no-underline hover:text-white 
   <div class="container-x grid gap-10 border-t border-white/10 py-14 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
     <div>
       <a href="/" class="inline-flex items-center gap-3 no-underline" aria-label={`${site.name} home`}>
-        <Emblem class="h-12 w-12" />
-        <span class="font-heading text-2xl font-extrabold uppercase leading-none tracking-wide">Lone Star<span class="mt-1 block text-sm font-bold tracking-[0.3em] text-orange">Aerial Mapping</span></span>
+        <Wordmark dark lazy />
       </a>
       <p class="mt-5 max-w-xs text-midgray">Drone mapping and aerial data for construction across the Dallas–Fort Worth metroplex. We come to the job site.</p>
       <ul class="mt-5 space-y-1">
@@ -27,21 +26,21 @@ const linkCls = 'inline-block py-1.5 text-midgray no-underline hover:text-white 
       )}
     </div>
     <nav aria-label="Services">
-      <p class="font-heading text-lg font-bold uppercase tracking-wider text-orange">Services</p>
+      <p class="font-label text-lg font-bold uppercase tracking-wider text-white">Services</p>
       <ul class="mt-3">
         {services.map((s) => <li><a href={`/services/${s.slug}/`} class={linkCls}>{s.short}</a></li>)}
         <li><a href="/pricing/" class={linkCls}>Monthly Plans</a></li>
       </ul>
     </nav>
     <nav aria-label="Service area">
-      <p class="font-heading text-lg font-bold uppercase tracking-wider text-orange">Service Area</p>
+      <p class="font-label text-lg font-bold uppercase tracking-wider text-white">Service Area</p>
       <ul class="mt-3 grid grid-cols-2 gap-x-4 sm:grid-cols-1">
         {priorityCities.map((c) => <li><a href={`/drone-mapping/${c.slug}/`} class={linkCls}>{c.name}</a></li>)}
         <li><a href="/service-area/" class={linkCls}>All of DFW</a></li>
       </ul>
     </nav>
     <nav aria-label="Company">
-      <p class="font-heading text-lg font-bold uppercase tracking-wider text-orange">Company</p>
+      <p class="font-label text-lg font-bold uppercase tracking-wider text-white">Company</p>
       <ul class="mt-3">
         <li><a href="/about/" class={linkCls}>About</a></li>
         <li><a href="/how-it-works/" class={linkCls}>How It Works</a></li>

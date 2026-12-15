@@ -7,7 +7,7 @@ const { crumbs, dark = false } = Astro.props;
   <ol class="flex flex-wrap items-center gap-x-2 gap-y-1">
     {crumbs.map((c, i) => (
       <li class="flex items-center gap-2">
-        {i > 0 && <span aria-hidden="true" class="text-orange">/</span>}
+        {i > 0 && <span aria-hidden="true" class="text-midgray">/</span>}
         {i < crumbs.length - 1 ? (
           <a href={c.href} class:list={['inline-block py-2 underline decoration-transparent hover:decoration-current', dark ? 'text-midgray hover:text-white' : 'hover:text-navy']}>{c.name}</a>
         ) : (

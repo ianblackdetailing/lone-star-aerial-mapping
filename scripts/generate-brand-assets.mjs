@@ -1,14 +1,14 @@
 /**
- * Generates brand assets from code so they are reproducible:
- *   public/emblem.svg              – emblem only (circle + crosshair ticks + star)
- *   public/favicon.svg / favicon-32.png / apple-touch-icon.png / icon-192.png / icon-512.png
- *   public/logo.png + logo.svg     – PLACEHOLDER horizontal lockup (only written if logo.png is missing,
- *                                    or with --force-logo)
+ * Generates brand assets so they are reproducible. Everything logo-related is derived from the
+ * official logo artwork in brand/logo-source.jpg (white background):
+ *   public/logo.png / logo-white.png – full stacked lockup, transparent (navy) and knockout (for navy grounds)
+ *   public/logo-mark.{png,webp} / logo-mark-white.{png,webp} – drone + star mark, 2× header size
+ *   public/favicon-32.png / favicon-48.png / apple-touch-icon.png / icon-192.png / icon-512.png
  *   public/og/*.png                – 1200×630 Open Graph images per page type
  *   public/img/contours.svg        – low-opacity topographic background texture
  *   src/assets/hero-site-plan.png  – hero illustration (processed to AVIF/WebP by Astro)
  *
- * Run: npm run brand   (add -- --force-logo to overwrite public/logo.png)
+ * To use new logo artwork, replace brand/logo-source.jpg (same layout) and run: npm run brand
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -18,19 +18,19 @@ import opentype from 'opentype.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const pub = (...p) => path.join(root, 'public', ...p);
-const fontDir = path.join(root, 'node_modules/@fontsource');
-const load = (f) => { const b = fs.readFileSync(path.join(fontDir, f)); return opentype.parse(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength)); };
+const load = (f) => { const b = fs.readFileSync(path.join(root, f)); return opentype.parse(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength)); };
 const fonts = {
-  heading: load('barlow-condensed/files/barlow-condensed-latin-800-normal.woff'),
-  headingBold: load('barlow-condensed/files/barlow-condensed-latin-700-normal.woff'),
-  body: load('inter/files/inter-latin-600-normal.woff'),
-  bodyRegular: load('inter/files/inter-latin-400-normal.woff'),
+  heading: load('brand/fonts/saira-expanded-800.ttf'),
+  headingBold: load('brand/fonts/saira-700.ttf'),
+  body: load('node_modules/@fontsource/inter/files/inter-latin-600-normal.woff'),
+  bodyRegular: load('node_modules/@fontsource/inter/files/inter-latin-400-normal.woff'),
 };
 
-const NAVY = '#0E1A2B';
-const ORANGE = '#F28C28';
+// Sampled from the logo artwork.
+const NAVY = '#02234F';
+const RED = '#D90519';
 const GROUND = '#F5F7FA';
-const MIDGRAY = '#B7C2D0';
+const MIDGRAY = '#BCC8D8';
 
 fs.mkdirSync(pub('og'), { recursive: true });
 fs.mkdirSync(pub('img'), { recursive: true });
@@ -69,64 +69,78 @@ function wrap(font, text, size, maxWidth) {
   return lines;
 }
 
-/** Five-point star centred on (cx, cy). */
-function star(cx, cy, r, inner = 0.42) {
-  const pts = [];
-  for (let i = 0; i < 10; i++) {
-    const rad = i % 2 === 0 ? r : r * inner;
-    const a = (Math.PI / 5) * i - Math.PI / 2;
-    pts.push(`${(cx + rad * Math.cos(a)).toFixed(2)},${(cy + rad * Math.sin(a)).toFixed(2)}`);
+// ---------------------------------------------------------------- logo artwork → web assets
+const SRC = path.join(root, 'brand/logo-source.jpg');
+// Regions of the 1408×1408 artwork (scaled if the source size differs).
+const REGIONS = {
+  mark: { left: 225, top: 168, width: 960, height: 790 }, // star, drone and contours
+  drone: { left: 380, top: 340, width: 650, height: 530 }, // drone only, for tiny icons
+};
+
+/** Remove the white ground: alpha from "distance to white", colour un-premultiplied. */
+async function unwhite(img, { knockout = false } = {}) {
+  const { data, info } = await img.removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const out = Buffer.alloc(info.width * info.height * 4);
+  for (let i = 0, j = 0; i < data.length; i += 3, j += 4) {
+    const r = data[i], g = data[i + 1], b = data[i + 2];
+    let a = 1 - Math.min(r, g, b) / 255;
+    if (a < 0.05) a = 0;
+    const un = (c) => (a ? Math.max(0, Math.min(255, Math.round((c - 255 * (1 - a)) / a))) : 0);
+    let [R, G, B] = [un(r), un(g), un(b)];
+    const isRed = R > G + 90 && R > B + 70;
+    if (knockout && !isRed) {
+      [R, G, B] = [255, 255, 255];
+      if (a < 0.5) a = Math.min(0.5, a * 1.9); // fine star/contour lines need a lift on navy
+    }
+    out[j] = R; out[j + 1] = G; out[j + 2] = B; out[j + 3] = Math.round(a * 255);
   }
-  return pts.join(' ');
+  return sharp(out, { raw: { width: info.width, height: info.height, channels: 4 } });
 }
+const meta = await sharp(SRC).metadata();
+const k = meta.width / 1408;
+const region = (r) => Object.fromEntries(Object.entries(r).map(([key, v]) => [key, Math.round(v * k)]));
+const fromSrc = (r) => (r ? sharp(SRC).extract(region(r)) : sharp(SRC));
+const toBuf = async (s) => s.png().toBuffer();
+const trimmed = async (s) => sharp(await toBuf(s)).trim({ threshold: 1 });
 
-/** Emblem group in a 64×64 box. `ring` = colour of the crosshair ticks. */
-function emblem({ x = 0, y = 0, size = 64, ticks = ORANGE, bg = NAVY } = {}) {
-  const s = size / 64;
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-  <circle cx="32" cy="32" r="27" fill="${bg}"/>
-  <circle cx="32" cy="32" r="22.5" fill="none" stroke="${MIDGRAY}" stroke-opacity=".55" stroke-width="1"/>
-  <g stroke="${ticks}" stroke-width="3" stroke-linecap="square">
-    <line x1="32" y1="1.5" x2="32" y2="11"/><line x1="32" y1="53" x2="32" y2="62.5"/>
-    <line x1="1.5" y1="32" x2="11" y2="32"/><line x1="53" y1="32" x2="62.5" y2="32"/>
-  </g>
-  <polygon fill="${ORANGE}" points="${star(32, 33, 15)}"/>
-</g>`;
+for (const knockout of [false, true]) {
+  const suffix = knockout ? '-white' : '';
+  // Full stacked lockup (used for schema.org logo, social, print).
+  const full = await trimmed(await unwhite(fromSrc(), { knockout }));
+  await sharp(await toBuf(full)).resize({ width: 1000, withoutEnlargement: true }).png({ compressionLevel: 9 }).toFile(pub(`logo${suffix}.png`));
+  // Mark: displayed 52px tall in the header → 2× = 104px.
+  const mark = sharp(await toBuf(await trimmed(await unwhite(fromSrc(REGIONS.mark), { knockout }))));
+  const markBuf = await mark.resize({ height: 104 }).png().toBuffer();
+  await sharp(markBuf).png({ compressionLevel: 9 }).toFile(pub(`logo-mark${suffix}.png`));
+  await sharp(markBuf).webp({ quality: 92, alphaQuality: 100 }).toFile(pub(`logo-mark${suffix}.webp`));
+  if (!knockout) {
+    const m = await sharp(markBuf).metadata();
+    fs.writeFileSync(
+      path.join(root, 'src/data/logo.json'),
+      JSON.stringify({ src: '/logo-mark.png', webp: '/logo-mark.webp', white: '/logo-mark-white.png', whiteWebp: '/logo-mark-white.webp', width: m.width, height: m.height }, null, 2) + '\n',
+    );
+  }
 }
+const markWhite = await toBuf(await trimmed(await unwhite(fromSrc(REGIONS.mark), { knockout: true })));
+const droneWhite = await toBuf(await trimmed(await unwhite(fromSrc(REGIONS.drone), { knockout: true })));
 
-// ---------------------------------------------------------------- emblem + favicons
-const emblemSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">${emblem()}</svg>\n`;
-fs.writeFileSync(pub('emblem.svg'), emblemSvg);
-fs.writeFileSync(pub('favicon.svg'), emblemSvg);
-
-async function png(svg, file, w, h = w) {
-  await sharp(Buffer.from(svg)).resize(w, h).png({ compressionLevel: 9 }).toFile(file);
+/** Navy square with the white drone centred at `scale` of the side. */
+async function icon(file, n, scale, { radius = 0, art = droneWhite } = {}) {
+  const inner = await sharp(art).resize({ width: Math.round(n * scale), height: Math.round(n * scale), fit: 'inside' }).toBuffer();
+  const im = await sharp(inner).metadata();
+  const bg = `<svg xmlns="http://www.w3.org/2000/svg" width="${n}" height="${n}"><rect width="${n}" height="${n}" rx="${radius}" fill="${NAVY}"/></svg>`;
+  await sharp(Buffer.from(bg))
+    .composite([{ input: inner, left: Math.round((n - im.width) / 2), top: Math.round((n - im.height) / 2 + n * 0.02) }])
+    .png({ compressionLevel: 9 })
+    .toFile(file);
 }
-await png(emblemSvg, pub('favicon-32.png'), 32);
-const touch = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"><rect width="180" height="180" fill="${NAVY}"/>${emblem({ x: 22, y: 22, size: 136, ticks: ORANGE })}</svg>`;
-await png(touch, pub('apple-touch-icon.png'), 180);
-const maskable = (n) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n} ${n}"><rect width="${n}" height="${n}" fill="${NAVY}"/>${emblem({ x: n * 0.2, y: n * 0.2, size: n * 0.6 })}</svg>`;
-await png(maskable(192), pub('icon-192.png'), 192);
-await png(maskable(512), pub('icon-512.png'), 512);
-
-// ---------------------------------------------------------------- placeholder logo lockup
-const force = process.argv.includes('--force-logo');
-if (force || !fs.existsSync(pub('logo.png'))) {
-  const W = 1200, H = 300;
-  const tx = 330;
-  const logo = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
-  ${emblem({ x: 20, y: 20, size: 260 })}
-  ${textPath(fonts.heading, 'LONE STAR', tx, 172, 172, { fill: NAVY, tracking: 2 })}
-  <rect x="${tx + 4}" y="192" width="${measure(fonts.heading, 'LONE STAR', 172, 2) - 4}" height="7" fill="${ORANGE}"/>
-  ${textPath(fonts.headingBold, 'AERIAL MAPPING', tx + 4, 262, 54, { fill: ORANGE, tracking: 15.5 })}
-</svg>`;
-  fs.writeFileSync(pub('logo.svg'), logo);
-  await png(logo, pub('logo.png'), W, H);
-  console.log('• wrote PLACEHOLDER public/logo.png + logo.svg (replace with the real logo)');
-} else {
-  console.log('• public/logo.png exists — left untouched');
-}
+await icon(pub('favicon-32.png'), 32, 0.86, { radius: 6 });
+await icon(pub('favicon-48.png'), 48, 0.84, { radius: 8 });
+await icon(pub('apple-touch-icon.png'), 180, 0.74);
+await icon(pub('icon-192.png'), 192, 0.66); // maskable: keep inside the 80% safe zone
+await icon(pub('icon-512.png'), 512, 0.66);
+for (const old of ['favicon.svg', 'emblem.svg', 'logo.svg', 'logo-header.png', 'logo-header.webp']) fs.rmSync(pub(old), { force: true });
+console.log(`• logo assets from brand/logo-source.jpg (${meta.width}×${meta.height})`);
 
 // ---------------------------------------------------------------- contour generator
 /** Deterministic pseudo-random. */
@@ -191,15 +205,15 @@ function smooth(pts) {
   const gcp = (x, y, id) => `<g transform="translate(${x} ${y})">
     <rect x="-18" y="-18" width="36" height="36" fill="#fff" stroke="${NAVY}" stroke-width="3"/>
     <path d="M-18 -18 L0 0 L-18 18 Z M18 -18 L0 0 L18 18 Z" fill="${NAVY}"/>
-    <circle r="34" fill="none" stroke="${ORANGE}" stroke-width="3"/>
-    <path d="M0 -48v14M0 34v14M-48 0h14M34 0h14" stroke="${ORANGE}" stroke-width="3"/>
+    <circle r="34" fill="none" stroke="${RED}" stroke-width="3"/>
+    <path d="M0 -48v14M0 34v14M-48 0h14M34 0h14" stroke="${RED}" stroke-width="3"/>
     ${label(id, 44, -30, 22)}
   </g>`;
   const pile = (cx, cy, rx, ry, n, id) =>
     `<g>${Array.from({ length: n }, (_, i) => {
       const k = 1 - i / n;
       return `<ellipse cx="${cx}" cy="${cy - i * 3}" rx="${(rx * k).toFixed(1)}" ry="${(ry * k).toFixed(1)}" fill="${i === 0 ? '#E7D9C3' : 'none'}" stroke="#8A6B45" stroke-width="2"/>`;
-    }).join('')}<path d="M${cx - rx} ${cy}h${rx * 2}" stroke="${ORANGE}" stroke-width="2" stroke-dasharray="8 6"/>${label(id, cx - rx, cy + ry + 34, 22)}</g>`;
+    }).join('')}<path d="M${cx - rx} ${cy}h${rx * 2}" stroke="${RED}" stroke-width="2" stroke-dasharray="8 6"/>${label(id, cx - rx, cy + ry + 34, 22)}</g>`;
 
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
   <rect width="${W}" height="${H}" fill="${GROUND}"/>
@@ -220,8 +234,8 @@ function smooth(pts) {
   ${pile(1060, 760, 120, 70, 7, 'STOCKPILE A')}
   ${pile(1340, 620, 90, 55, 6, 'STOCKPILE B')}
   <!-- cut / fill hatch -->
-  <g opacity=".85"><rect x="540" y="430" width="200" height="140" fill="none" stroke="${ORANGE}" stroke-width="3"/>
-  ${Array.from({ length: 10 }, (_, i) => `<path d="M${540 + i * 20} 570 l 20 -20" stroke="${ORANGE}" stroke-width="2"/>`).join('')}
+  <g opacity=".85"><rect x="540" y="430" width="200" height="140" fill="none" stroke="${RED}" stroke-width="3"/>
+  ${Array.from({ length: 10 }, (_, i) => `<path d="M${540 + i * 20} 570 l 20 -20" stroke="${RED}" stroke-width="2"/>`).join('')}
   ${label('CUT  -2.4 FT', 548, 600, 22)}</g>
   ${gcp(140, 160, 'GCP-01')}${gcp(1450, 330, 'GCP-02')}${gcp(820, 980, 'GCP-03')}${gcp(170, 1000, 'CHK-04')}
   <!-- north arrow -->
@@ -250,34 +264,26 @@ const ogPages = {
 };
 for (const [slug, { eyebrow, title }] of Object.entries(ogPages)) {
   const W = 1200, H = 630;
-  const size = 92;
-  const lines = wrap(fonts.heading, title.toUpperCase(), size, 960);
-  const startY = 330 - ((lines.length - 1) * size * 0.98) / 2 + 20;
+  let size = 76;
+  let lines = wrap(fonts.heading, title.toUpperCase(), size, 1040);
+  if (lines.length > 3) { size = 62; lines = wrap(fonts.heading, title.toUpperCase(), size, 1040); }
+  const eyebrowY = 226;
+  const startY = eyebrowY + 34 + size;
   const rings = [...contourRings(1040, 120, 30, 12, 26, 9), ...contourRings(120, 600, 20, 10, 28, 13)];
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
   <rect width="${W}" height="${H}" fill="${NAVY}"/>
   <g fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="1.5">${rings.map((d) => `<path d="${d}"/>`).join('')}</g>
-  <rect x="0" y="${H - 14}" width="${W}" height="14" fill="${ORANGE}"/>
-  ${emblem({ x: 80, y: 62, size: 96 })}
-  ${textPath(fonts.heading, 'LONE STAR AERIAL MAPPING', 196, 126, 40, { fill: '#fff', tracking: 3 })}
-  ${textPath(fonts.headingBold, eyebrow.toUpperCase(), 84, startY - size + 6, 30, { fill: ORANGE, tracking: 5 })}
-  ${lines.map((l, i) => textPath(fonts.heading, l, 80, startY + 20 + i * size * 0.98, size, { fill: '#fff' })).join('')}
-  ${textPath(fonts.bodyRegular, 'Drone mapping, volumes & progress monitoring · Dallas–Fort Worth', 84, 570, 26, { fill: MIDGRAY })}
+  <rect x="0" y="${H - 14}" width="${W}" height="14" fill="${RED}"/>
+  ${textPath(fonts.heading, 'LONE STAR', 214, 112, 44, { fill: '#fff', tracking: 1 })}
+  <rect x="214" y="128" width="40" height="3" fill="${RED}"/>
+  ${textPath(fonts.headingBold, 'AERIAL MAPPING', 264, 138, 20, { fill: '#fff', tracking: 7 })}
+  <rect x="84" y="${eyebrowY - 12}" width="44" height="4" fill="${RED}"/>
+  ${textPath(fonts.headingBold, eyebrow.toUpperCase(), 142, eyebrowY, 26, { fill: '#fff', tracking: 5 })}
+  ${lines.map((l, i) => textPath(fonts.heading, l, 80, startY + i * size * 1.02, size, { fill: '#fff' })).join('')}
+  ${textPath(fonts.bodyRegular, 'Drone mapping, volumes & progress monitoring · Dallas–Fort Worth', 84, 572, 26, { fill: MIDGRAY })}
 </svg>`;
-  await sharp(Buffer.from(svg)).png({ compressionLevel: 9, palette: true }).toFile(pub('og', `${slug}.png`));
+  const ogMark = await sharp(markWhite).resize({ height: 96 }).toBuffer();
+  await sharp(Buffer.from(svg)).composite([{ input: ogMark, left: 80, top: 52 }]).png({ compressionLevel: 9, palette: true }).toFile(pub('og', `${slug}.png`));
 }
-console.log(`• wrote emblem, favicons, contours, hero and ${Object.keys(ogPages).length} OG images`);
+console.log(`• wrote contours, hero and ${Object.keys(ogPages).length} OG images`);
 
-// ---------------------------------------------------------------- header-sized logo + dimensions
-{
-  const meta = await sharp(pub('logo.png')).metadata();
-  const h = 96; // 2× the 48px display height
-  const w = Math.round((meta.width / meta.height) * h);
-  await sharp(pub('logo.png')).resize({ height: h }).png({ compressionLevel: 9 }).toFile(pub('logo-header.png'));
-  await sharp(pub('logo.png')).resize({ height: h }).webp({ quality: 90 }).toFile(pub('logo-header.webp'));
-  fs.writeFileSync(
-    path.join(root, 'src/data/logo.json'),
-    JSON.stringify({ src: '/logo-header.png', webp: '/logo-header.webp', width: w, height: h, original: { width: meta.width, height: meta.height } }, null, 2) + '\n',
-  );
-  console.log(`• header logo ${w}×${h} from logo.png ${meta.width}×${meta.height}`);
-}
