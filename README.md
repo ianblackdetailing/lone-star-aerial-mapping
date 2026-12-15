@@ -206,7 +206,12 @@ On the live pages, leftover placeholders have the dashed red outline.
 
 - The form is `src/components/QuoteForm.astro`. Its fields and validation rules live in `src/lib/quote.ts`, which the browser and the server **share**, so both check the same rules.
 - The browser posts to `/.netlify/functions/quote` (`netlify/functions/quote.mts`). That function re-validates every field, silently drops bots that fill the hidden honeypot field, and forwards the lead as JSON to your form service.
-- **Connect it:** create a form at [Formspree](https://formspree.io) (or Web3Forms) and copy its endpoint URL. Then either put it in `site.ts` → `form.forwardTo`, or (better) set a `FORM_ENDPOINT` environment variable in Netlify → Site configuration → Environment variables. Web3Forms also needs `WEB3FORMS_ACCESS_KEY`.
+- **Connected via Web3Forms:**
+  - Set `WEB3FORMS_ACCESS_KEY` in Netlify → Project configuration → Environment variables. The key is read at build time, so redeploy after changing it.
+  - When the key is present, the browser posts straight to Web3Forms. Web3Forms' free plan rejects server-side submissions, so the Netlify Function is skipped.
+  - Browser-side validation and the honeypot (`botcheck`) still apply. Without JavaScript, Web3Forms redirects to /thank-you/.
+  - The key is public by design: it only identifies the inbox.
+- **Without a key**, the form posts to the Netlify Function, which validates server-side and forwards to `FORM_ENDPOINT`, for example a Formspree URL.
 - Until an endpoint is set, the function answers "The form is not connected yet. Please call or email us."
 - On success, visitors land on `/thank-you/` (noindex, not in the sitemap), which you can use as a conversion goal.
 - With JavaScript turned off, the form still works: it posts normally and is redirected to `/thank-you/` or back to `/contact/?error=1`.
@@ -267,7 +272,7 @@ In Plausible, add these as custom-event goals. In GA4, mark `quote_submit` as a 
 
 1. Put the project in a Git repository (GitHub, GitLab or Bitbucket).
 2. In Netlify: **Add new site → Import an existing project →** pick the repo. Netlify reads `netlify.toml` (build: `npm run build`, publish: `dist`, functions: `netlify/functions`, Node 22).
-3. Add the `FORM_ENDPOINT` environment variable (section 6).
+3. Add the `WEB3FORMS_ACCESS_KEY` environment variable (section 6).
 4. Deploy, then test the quote form on the Netlify preview URL.
 5. **Connect the domain:** Netlify → Domain management → Add a domain → enter `lonestaraerialmapping.com`. Either point your registrar's nameservers to Netlify DNS (simplest), or add the A/CNAME records Netlify shows. HTTPS is issued automatically. Set the primary domain (with or without `www`) to match `url` in `site.ts`.
 6. Submit `https://yourdomain/sitemap-index.xml` in Google Search Console and Bing Webmaster Tools.

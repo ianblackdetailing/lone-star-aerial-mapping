@@ -1,20 +1,40 @@
 ---
-import { site } from '../data/site';
+import { site, abs } from '../data/site';
 import { serviceOptions } from '../data/services';
 import { projectTypes, frequencies, HONEYPOT } from '../lib/quote';
 const input = 'mt-1.5 block w-full min-h-12 border border-slate bg-white px-3.5 py-2.5 text-base text-navy placeholder:text-slate/80 focus:border-navy aria-[invalid=true]:border-[#B42318] aria-[invalid=true]:bg-[#FEF3F2]';
 const label = 'block font-semibold';
 const err = 'mt-1.5 text-sm font-semibold text-[#B42318]';
 const opt = '<span class="font-normal text-slate">(optional)</span>';
+/*
+ * With a Web3Forms access key (WEB3FORMS_ACCESS_KEY in Netlify, read at build time), the browser
+ * posts straight to Web3Forms: its free plan rejects server-side submissions. The key is designed
+ * to be public: it only says which inbox gets the email. Without a key, the form posts to the
+ * Netlify Function (site.form.action), which forwards to FORM_ENDPOINT.
+ */
+const W3_ENDPOINT = 'https://api.web3forms.com/submit';
+const w3Key = (process.env.WEB3FORMS_ACCESS_KEY || site.form.web3formsAccessKey || '').trim();
+const direct = Boolean(w3Key);
+const honeypotName = direct ? 'botcheck' : HONEYPOT;
 ---
 <form
   id="quote-form"
   class="space-y-6"
   method="post"
-  action={site.form.action}
+  action={direct ? W3_ENDPOINT : site.form.action}
   novalidate
   data-services={JSON.stringify(serviceOptions)}
+  data-direct={direct ? 'true' : undefined}
+  data-honeypot={honeypotName}
 >
+  {direct && (
+    <>
+      <input type="hidden" name="access_key" value={w3Key} />
+      <input type="hidden" name="subject" value={`New quote request – ${site.name} website`} />
+      <input type="hidden" name="from_name" value={`${site.name} website`} />
+      <input type="hidden" name="redirect" value={abs('/thank-you/')} />
+    </>
+  )}
   <div id="form-summary" class="hidden border-l-4 border-[#B42318] bg-[#FEF3F2] p-4" role="alert" tabindex="-1"></div>
 
   <div class="grid gap-6 sm:grid-cols-2">
@@ -102,7 +122,7 @@ const opt = '<span class="font-normal text-slate">(optional)</span>';
   <!-- Honeypot: hidden from people and screen readers; bots fill it in. -->
   <div class="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
     <label for="f-hp">Leave this field empty</label>
-    <input id="f-hp" name={HONEYPOT} type="text" tabindex="-1" autocomplete="off" />
+    <input id="f-hp" name={honeypotName} type="text" tabindex="-1" autocomplete="off" />
   </div>
 
   <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
@@ -160,7 +180,32 @@ const opt = '<span class="font-normal text-slate">(optional)</span>';
         return;
       }
       summary.classList.add('hidden');
-      if (isSpam(data)) return; // silently drop bots
+      const direct = form.dataset.direct === 'true';
+      const trap = (form.elements.namedItem(form.dataset.honeypot || '') as HTMLInputElement | null)?.value;
+      if (isSpam(data) || trap) return; // silently drop bots
+
+      // Web3Forms gets readable labels and its own fields; the Netlify Function gets the raw data.
+      const fd = new FormData(form);
+      const payload = direct
+        ? {
+            access_key: fd.get('access_key'),
+            subject: `Quote request: ${data.projectType} in ${data.location}`,
+            from_name: fd.get('from_name'),
+            botcheck: '',
+            Name: data.name,
+            Company: data.company || '—',
+            email: data.email,
+            Phone: data.phone,
+            'Project location': data.location,
+            Acreage: data.acreage || '—',
+            'Project type': data.projectType,
+            'Services': data.services.join(', '),
+            'Frequency': data.frequency,
+            'Desired start': data.startDate || '—',
+            'Site plan link': data.sitePlanLink || '—',
+            Notes: data.notes || '—',
+          }
+        : data;
 
       submit.disabled = true;
       status.textContent = 'Sending…';
@@ -168,10 +213,10 @@ const opt = '<span class="font-normal text-slate">(optional)</span>';
         const res = await fetch(form.action, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(data),
+          body: JSON.stringify(payload),
         });
         const body = await res.json().catch(() => ({}));
-        if (!res.ok) {
+        if (!res.ok || body.success === false) {
           if (body.errors) show(body.errors);
           throw new Error(body.message || 'Request failed');
         }

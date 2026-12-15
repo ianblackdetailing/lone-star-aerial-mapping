@@ -140,7 +140,10 @@ export const site = {
      * set with the FORM_ENDPOINT environment variable in Netlify.
      */
     forwardTo: '[FORM ENDPOINT]',
-    /** Web3Forms needs an access key in the payload; leave '' for Formspree. */
+    /**
+     * Leave ''. Set WEB3FORMS_ACCESS_KEY in Netlify (Project configuration → Environment
+     * variables) instead: when present at build time, the form posts straight to Web3Forms.
+     */
     web3formsAccessKey: '',
   },
 
