@@ -86,7 +86,7 @@ For these, the question is not "drone or traditional?" It is "who is responsible
 
 On many jobs the best answer is both. A licensed surveyor sets ground control and checkpoints, collects conventional shots under trees and along hard features, and uses drone data to fill in the open areas densely. The result is a surface that is both dense and verified, often delivered faster than a full ground topo.
 
-During construction, the same control network can be reused for every progress and volume flight, so every later dataset lines up with the original survey. That is where a pilot and a surveyor on the same team pays off: one control network, one coordinate system, one point of contact.
+During construction, the same control network can be reused for every progress and volume flight, so every later dataset lines up with the original survey. That is where a pilot and a surveyor who work closely together pay off: one control network, one coordinate system, one point of contact.
 
 ## Questions to ask any drone provider
 

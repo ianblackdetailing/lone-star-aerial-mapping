@@ -52,7 +52,7 @@ function surveyorPerson(): Json | null {
     '@id': SURVEYOR_ID,
     name: site.surveyor.name,
     jobTitle: 'Registered Professional Land Surveyor',
-    worksFor: { '@id': BUSINESS_ID },
+    worksFor: { '@type': 'Organization', name: site.surveyor.firm },
   };
   if (isFilled(site.surveyor.rplsNumber)) {
     p.hasCredential = {
@@ -82,7 +82,7 @@ export function businessGraph(): Json[] {
     image: abs('/og/default.png'),
     description: site.description,
     founder: { '@id': OWNER_ID },
-    employee: [{ '@id': OWNER_ID }, ...(surveyor ? [{ '@id': SURVEYOR_ID }] : [])],
+    employee: [{ '@id': OWNER_ID }],
     areaServed: allAreasServed(),
     knowsAbout: [
       'Drone mapping',

@@ -99,7 +99,7 @@ export const site = {
     name: 'Ian Black',
     role: 'Owner & FAA Part 107 Remote Pilot',
     credential: 'FAA Part 107 certified remote pilot',
-    bio: 'Ian grew up around land surveying: his dad, Michael Black, owns Trinity Land Surveying. He has loved surveying and drones for as long as he can remember, and Lone Star Aerial Mapping brings the two together. Ian is a Christian, and his faith shapes how he runs the business: honest numbers, fair quotes, and treating every client and crew with respect.',
+    bio: 'Ian grew up around land surveying: his dad, Michael Black, owns Trinity Land Surveying LLC. He has loved surveying and drones for as long as he can remember, and Lone Star Aerial Mapping brings the two together. Ian is a Christian, and his faith shapes how he runs the business: honest numbers, fair quotes, and treating every client and crew with respect.',
   },
   /** Faith statement used on the home and About pages and in the footer. */
   faith: {
@@ -108,14 +108,19 @@ export const site = {
     measureVerse: 'The Lord detests dishonest scales, but accurate weights find favor with him.',
     measureRef: 'Proverbs 11:1 (NIV)',
   },
+  /**
+   * The surveyor is NOT an owner or employee of Lone Star Aerial Mapping. Ian works with
+   * Trinity Land Surveying LLC, a separate company owned by Michael Black, RPLS.
+   */
   surveyor: {
     name: 'Michael Black',
+    firm: 'Trinity Land Surveying LLC',
     role: 'Texas Registered Professional Land Surveyor (RPLS)',
     /** RPLS license number. Leave '' to keep it off the website (it is still public on the TBPELS roster). */
     rplsNumber: '',
     /** TBPELS Surveying Firm Registration No. Required before surveyingEnabled = true. */
     firmRegistrationNumber: '[FIRM NUMBER]',
-    bio: 'Michael is a Texas Registered Professional Land Surveyor and the owner of Trinity Land Surveying. He brings a surveyor’s discipline to every Lone Star job: how ground control is set, how accuracy is checked and what the numbers can and cannot be used for.',
+    bio: 'Michael Black is a licensed Texas Registered Professional Land Surveyor and the owner of Trinity Land Surveying LLC. Lone Star Aerial Mapping works with Trinity Land Surveying, so our mapping is planned with a surveyor’s perspective on ground control, accuracy checks and what the numbers can and cannot be used for.',
   },
   insurance: {
     /**
@@ -248,7 +253,7 @@ export const rplsNo = isFilled(site.surveyor.rplsNumber) ? site.surveyor.rplsNum
 
 export const disclaimers = {
   mappingOnly:
-    'Mapping, volume and progress deliverables are aerial data products, not land surveys, unless issued as a signed and sealed survey by our Registered Professional Land Surveyor.',
+    'Mapping, volume and progress deliverables are aerial data products, not land surveys, unless issued as a signed and sealed survey by a Registered Professional Land Surveyor.',
   firmStatement: `${site.name} — TBPELS Surveying Firm Registration No. ${site.surveyor.firmRegistrationNumber}. Surveying services are performed under the responsible charge of ${site.surveyor.name}, RPLS${rplsNo ? ` No. ${rplsNo}` : ''}.`,
 };
 

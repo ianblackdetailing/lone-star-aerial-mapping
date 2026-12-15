@@ -36,8 +36,8 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'Get a Quote', href: '/cont
         <p class="mt-3 text-sm">{priorityCities.map((c, i) => <>{i > 0 && ' · '}<a href={`/drone-mapping/${c.slug}/`} class="inline-block py-1">{c.name}</a></>)}</p>
       </div>
       <div class="border border-line p-6 text-sm text-slate">
-        <p><strong class="text-navy">{site.owner.name}</strong>, FAA Part 107 certified remote pilot</p>
-        <p class="mt-2"><strong class="text-navy"><Ph v={site.surveyor.name} />, RPLS</strong>, Texas Registered Professional Land Surveyor{rplsNo && <> No. {rplsNo}</>}</p>
+        <p><strong class="text-navy">{site.owner.name}</strong>, owner and FAA Part 107 certified remote pilot</p>
+        <p class="mt-2">Working with <strong class="text-navy">{site.surveyor.firm}</strong>, owned by <Ph v={site.surveyor.name} />, Texas RPLS{rplsNo && <> No. {rplsNo}</>}</p>
         {S && <p class="mt-2">TBPELS Surveying Firm Registration No. <Ph v={site.surveyor.firmRegistrationNumber} /></p>}
         {site.insurance.active && <p class="mt-2">{site.insurance.summary}</p>}
       </div>
