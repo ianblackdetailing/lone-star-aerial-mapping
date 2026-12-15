@@ -450,7 +450,7 @@ export const allServices: Service[] = [
       },
       {
         q: 'Is there a minimum term?',
-        a: `Progress plans have a minimum term so we can plan the schedule and keep pricing low. Current terms are on the <a href="/pricing/">pricing page</a>.`,
+        a: `Progress plans have a minimum term so we can plan the schedule and keep pricing low. <a href="/contact/">Ask us</a> for current terms.`,
       },
     ],
     sampleLabel: '[ADD SAMPLE PROGRESS SERIES]',

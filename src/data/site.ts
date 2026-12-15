@@ -58,7 +58,7 @@ export const site = {
     /** Same number in E.164 for tel: links, e.g. "+12145550123". */
     e164: '[PHONE_E164]',
   },
-  email: '[EMAIL]',
+  email: 'ian@lonestaraerialmapping.com',
   /** Office hours shown on the Contact page. */
   hours: '[HOURS, e.g. Mon–Fri 7:00 am – 5:00 pm]',
   /** Typical turnaround after the flight, e.g. "2–3". Used as "Data in X business days". */
@@ -72,8 +72,13 @@ export const site = {
     software: '[PROCESSING SOFTWARE, e.g. DroneDeploy / Pix4D]',
   },
 
-  /** Package prices shown on /pricing/. Replace each [PRICE]. */
+  /**
+   * Package prices for /pricing/. Prices are hidden while showPrices is false: the page shows
+   * the packages with "Quoted per site" instead. To publish prices, fill each [PRICE] and set
+   * showPrices: true.
+   */
   pricing: {
+    showPrices: false,
     singleSiteMap: '[PRICE]',
     volumeReport: '[PRICE]',
     progressBiweekly: '[PRICE]',

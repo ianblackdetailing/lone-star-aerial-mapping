@@ -109,7 +109,7 @@ export const faqs: FaqItem[] = [
     group: 'Working with us',
     home: true,
     q: 'How much does drone mapping cost?',
-    a: `Every project is quoted from site size, deliverables and accuracy needs. Larger sites and recurring plans get lower per-acre pricing. See <a href="/pricing/">pricing and monthly plans</a> for starting points, then <a href="/contact/">request a quote</a> for a firm number.`,
+    a: `Every project is quoted from site size, deliverables and accuracy needs. Larger sites and recurring plans get lower per-acre pricing. See <a href="/pricing/">packages and monthly plans</a> for what each one includes, then <a href="/contact/">request a quote</a> for a firm number.`,
   },
   {
     group: 'Working with us',
