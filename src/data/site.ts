@@ -54,9 +54,9 @@ export const site = {
 
   phone: {
     /** How the number is shown on the page, e.g. "(214) 555-0123". */
-    display: '[PHONE]',
+    display: '(817) 403-9916',
     /** Same number in E.164 for tel: links, e.g. "+12145550123". */
-    e164: '[PHONE_E164]',
+    e164: '+18174039916',
   },
   email: 'ian@lonestaraerialmapping.com',
   /** Office hours shown on the Contact page. */

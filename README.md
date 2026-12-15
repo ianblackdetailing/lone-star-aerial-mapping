@@ -130,8 +130,8 @@ The stockpile, progress and other mapping pages always carry a short note: *"Map
 | Line | Placeholder | Notes |
 |---|---|---|
 | 50 | `url: 'https://lonestaraerialmapping.com'` | Set. Buy this domain and connect it in Netlify (section 9). Used for canonical URLs, the sitemap and schema. |
-| 57 | `[PHONE]` | Display format, e.g. `(214) 555-0123` |
-| 59 | `[PHONE_E164]` | Same number as `+12145550123` (makes tap-to-call work) |
+| 57 | `(817) 403-9916` | Set. Display format |
+| 59 | `+18174039916` | Set. Same number in E.164 (makes tap-to-call work) |
 | 61 | `[EMAIL]` | |
 | 63 | `[HOURS, …]` | Shown on Contact |
 | 65 | `[X]` | Turnaround in business days, e.g. `2–3`. Appears as "Data in X business days" in the trust strip, How It Works, service and city pages, and the FAQ. |
