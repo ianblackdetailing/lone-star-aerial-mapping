@@ -320,7 +320,7 @@ In Plausible, add these as custom-event goals. In GA4, mark `quote_submit` as a 
   - Body: Inter.
   - The Saira files are static instances cut from the variable font by `scripts/build-fonts.py` (about 14 KB each), self-hosted in `public/fonts/` with `font-display: swap`. The heading weight is preloaded.
 
-## 12. Project layout
+## 13. Project layout
 
 ```
 src/
